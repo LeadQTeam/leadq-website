@@ -168,10 +168,12 @@ function applyPrices(animate) {
   $$("[data-monthly-only]").forEach((el) => { el.hidden = yr; });
   $$("[data-cycle-switch]").forEach((el) => { el.hidden = !m.yearly; });
   $$("[data-cycle]").forEach((b) => { b.setAttribute("aria-pressed", String(b.dataset.cycle === (yr ? "yearly" : "monthly"))); });
-  /* The plan picked here reaches the app as ?plan=; a yearly pick also carries cycle=annual. */
+  /* The plan picked here reaches the app as ?plan=, with the cycle wherever yearly is sold: the
+     app opens its plans on Yearly unless told cycle=monthly. */
   $$(".plan[data-plan] a[href*='plan=']").forEach((a) => {
-    const base = a.getAttribute("href").replace(/&cycle=annual/g, "");
-    a.setAttribute("href", yr && m.yearly[a.closest(".plan").dataset.plan] ? base + "&cycle=annual" : base);
+    const base = a.getAttribute("href").replace(/&cycle=(annual|monthly)/g, "");
+    const sold = !!(m.yearly && m.yearly[a.closest(".plan").dataset.plan]);
+    a.setAttribute("href", sold ? base + (yr ? "&cycle=annual" : "&cycle=monthly") : base);
   });
 }
 
