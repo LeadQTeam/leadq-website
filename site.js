@@ -176,6 +176,10 @@ function applyPrices(animate) {
 }
 
 function initCycle() {
+  /* The pricing page opens on Yearly (founder, 2026-11-30). Only where the switch is: every other
+     page shows monthly prices with no "billed yearly" line under them. A market with no yearly
+     prices (the UAE) still shows monthly, since applyPrices checks the market too. */
+  if ($$("[data-cycle-switch]").length) { CYCLE = "yearly"; applyPrices(false); }
   $$("[data-cycle]").forEach((b) => b.addEventListener("click", () => {
     if (CYCLE === b.dataset.cycle) return;
     CYCLE = b.dataset.cycle;

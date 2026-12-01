@@ -801,7 +801,7 @@ page({
     <div class="price-top">
       <h1 class="h-hero">Plans, priced for your market.</h1>
       <p class="lead">Every plan includes the full AI front desk and one credit pool for all your usage, for less than it costs to staff one. Shown in your local currency, never a conversion.</p>
-      <div class="bill-cycle" role="group" aria-label="Billing" data-cycle-switch><button type="button" data-cycle="monthly" aria-pressed="true">Monthly</button><button type="button" data-cycle="yearly" aria-pressed="false">Yearly <span class="bill-save">2 months free</span></button></div>
+      <div class="bill-cycle" role="group" aria-label="Billing" data-cycle-switch><button type="button" data-cycle="yearly" aria-pressed="true">Yearly <span class="bill-save">2 months free</span></button><button type="button" data-cycle="monthly" aria-pressed="false">Monthly</button></div>
     </div>
     ${plans}
     <p class="plans-note">Create your account, then subscribe inside the app. No contracts, cancel anytime.</p>
