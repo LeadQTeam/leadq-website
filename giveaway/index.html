@@ -182,9 +182,15 @@
         </div>
         <div class="err">Please pick one.</div>
       </div>
-      <div class="field">
-        <label for="missed_call_handling">What happens right now when you miss a call or message?</label>
-        <textarea id="missed_call_handling" name="missed_call_handling" maxlength="1500"></textarea>
+      <div class="field" data-type="radio" data-name="missed_call_handling">
+        <span class="q">How long does it typically take you to get back to a missed call or a message?</span>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="missed_call_handling" value="Within minutes"><span>Within minutes</span></label>
+          <label class="choice"><input type="radio" name="missed_call_handling" value="Within an hour"><span>Within an hour</span></label>
+          <label class="choice"><input type="radio" name="missed_call_handling" value="Same day"><span>Same day</span></label>
+          <label class="choice"><input type="radio" name="missed_call_handling" value="Next day or later"><span>Next day or later</span></label>
+          <label class="choice"><input type="radio" name="missed_call_handling" value="It varies"><span>It varies</span></label>
+        </div>
       </div>
       <div class="field" data-req data-type="radio" data-name="first_use">
         <span class="q">What would you want your AI front desk to handle most?</span>
@@ -385,7 +391,7 @@
     data.set('country', val('country'));
     data.set('industry', val('industry'));
     data.set('weekly_volume', radio('weekly_volume'));
-    data.set('missed_call_handling', val('missed_call_handling'));
+    data.set('missed_call_handling', radio('missed_call_handling'));
     data.set('first_use', firstUse);
     data.set('can_setup_48h', radio('can_setup_48h'));
     data.set('setup_who_when', val('setup_who_when'));
