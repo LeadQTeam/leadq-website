@@ -204,6 +204,16 @@
           <label class="choice"><input type="radio" name="missed_call_handling" value="It varies"><span>It varies</span></label>
         </div>
       </div>
+      <div class="field" data-type="radio" data-name="cold_follow_up">
+        <span class="q">How often do you follow up with contacts that have gone cold?</span>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="cold_follow_up" value="Never"><span>Never</span></label>
+          <label class="choice"><input type="radio" name="cold_follow_up" value="Once, then move on"><span>Once, then I move on</span></label>
+          <label class="choice"><input type="radio" name="cold_follow_up" value="A few times over a couple of weeks"><span>A few times over a couple of weeks</span></label>
+          <label class="choice"><input type="radio" name="cold_follow_up" value="On a regular schedule"><span>On a regular schedule (weekly or monthly)</span></label>
+          <label class="choice"><input type="radio" name="cold_follow_up" value="Only when there is time"><span>Only when I have time</span></label>
+        </div>
+      </div>
       <div class="field" data-req data-type="radio" data-name="first_use">
         <span class="q">What would you want your AI front desk to handle most?</span>
         <div class="choices">
@@ -403,7 +413,11 @@
     data.set('country', val('country'));
     data.set('industry', val('industry'));
     data.set('weekly_volume', radio('weekly_volume'));
-    data.set('missed_call_handling', radio('missed_call_handling'));
+    var respTime = radio('missed_call_handling'), coldFu = radio('cold_follow_up');
+    var combined = [];
+    if (respTime) combined.push('Response time: ' + respTime);
+    if (coldFu) combined.push('Cold follow-up: ' + coldFu);
+    data.set('missed_call_handling', combined.join(' | '));
     data.set('first_use', firstUse);
     data.set('can_setup_48h', radio('can_setup_48h'));
     data.set('setup_who_when', val('setup_who_when'));
