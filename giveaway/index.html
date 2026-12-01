@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeadQ One-Year Subscription Giveaway | Apply</title>
+<meta name="description" content="Apply for the LeadQ One-Year Subscription Giveaway: 12 months of LeadQ Pro, free.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico">
+<style>
+  :root {
+    --bg: #0b0f16;
+    --panel: #121824;
+    --panel-2: #182030;
+    --line: #26314a;
+    --text: #eef2f8;
+    --muted: #9aa7bd;
+    --blue: #3574B8;
+    --blue-hi: #4a8fd8;
+    --danger: #ff8f8f;
+    --ok: #7fd6a3;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 28px 20px 64px; }
+  .logo { height: 40px; width: auto; display: block; margin-bottom: 28px; }
+  .eyebrow {
+    display: inline-block; font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--blue-hi); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; margin-bottom: 14px;
+  }
+  h1 { font-size: 32px; line-height: 1.15; margin: 0 0 10px; font-weight: 800; letter-spacing: -.01em; }
+  h1 span { color: var(--blue-hi); }
+  .lede { color: var(--muted); margin: 0 0 26px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 20px; }
+  fieldset { border: 0; padding: 0; margin: 0 0 26px; min-width: 0; }
+  legend { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 0; margin-bottom: 14px; }
+  .field { margin-bottom: 18px; }
+  .row { display: grid; grid-template-columns: 1fr; gap: 0 14px; }
+  @media (min-width: 560px) { .row { grid-template-columns: 1fr 1fr; } }
+  label, .q { display: block; font-weight: 600; margin-bottom: 7px; }
+  .hint { display: block; font-weight: 400; color: var(--muted); font-size: 14px; margin-top: 2px; }
+  input[type=text], input[type=email], input[type=tel], input[type=url], select, textarea {
+    width: 100%; background: var(--panel-2); color: var(--text); border: 1px solid var(--line);
+    border-radius: 10px; padding: 12px 13px; font: inherit;
+  }
+  textarea { min-height: 92px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--blue-hi); outline-offset: 1px; border-color: transparent; }
+  .choices { display: grid; gap: 9px; }
+  .choices.inline { grid-template-columns: 1fr 1fr; }
+  .choice { position: relative; }
+  .choice input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .choice span {
+    display: block; background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px;
+    padding: 12px 13px; font-weight: 500;
+  }
+  .choice input:checked + span { border-color: var(--blue-hi); background: rgba(53,116,184,.2); }
+  .choice input:focus-visible + span { outline: 2px solid var(--blue-hi); outline-offset: 1px; }
+  .note { font-size: 14px; color: var(--muted); margin-top: 8px; }
+  .warn { font-size: 14px; color: var(--danger); margin-top: 8px; display: none; }
+  .warn.show { display: block; }
+  .err { color: var(--danger); font-size: 14px; margin-top: 6px; display: none; }
+  .invalid .err { display: block; }
+  .invalid input[type=text], .invalid input[type=email], .invalid input[type=tel], .invalid select, .invalid textarea { border-color: var(--danger); }
+  button.submit {
+    width: 100%; background: var(--blue); color: #fff; border: 0; border-radius: 12px; padding: 15px 18px;
+    font: inherit; font-weight: 700; font-size: 17px; cursor: pointer;
+  }
+  button.submit:hover { background: var(--blue-hi); }
+  button.submit[disabled] { opacity: .6; cursor: default; }
+  .formerr { color: var(--danger); margin-top: 12px; display: none; }
+  .formerr.show { display: block; }
+  .fine { color: var(--muted); font-size: 13px; margin-top: 14px; text-align: center; }
+  a { color: var(--blue-hi); }
+  .terms { max-height: 320px; overflow-y: auto; background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; font-size: 14.5px; line-height: 1.5; color: #c9d3e3; margin: 10px 0 12px; -webkit-overflow-scrolling: touch; }
+  .terms h3 { font-size: 15px; color: var(--text); margin: 0 0 10px; }
+  .terms ol { padding-left: 20px; margin: 0; }
+  .terms li { margin-bottom: 10px; }
+  .terms li b { color: var(--text); }
+  .readrow { display: flex; align-items: flex-start; gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); font-weight: 600; color: var(--text); cursor: pointer; }
+  .readrow input { width: 22px; height: 22px; flex: none; margin-top: 1px; accent-color: #3574B8; }
+  .choices.locked { opacity: .4; pointer-events: none; }
+  .scrollhint { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .done { display: none; text-align: center; padding: 40px 20px; }
+  .done h2 { font-size: 26px; margin: 0 0 10px; }
+  .done p { color: var(--muted); margin: 0 0 8px; }
+  .btn-link { display: inline-block; margin-top: 16px; background: var(--blue); color: #fff; text-decoration: none; padding: 12px 20px; border-radius: 12px; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a href="https://www.leadq.co/"><img class="logo" src="/img/brand/leadq-logo-dark-bg-640.png" alt="LeadQ" width="640" height="222"></a>
+
+  <div id="intro">
+    <span class="eyebrow">One-Year Subscription Giveaway</span>
+    <h1>12 months of LeadQ Pro. <span>Free.</span></h1>
+    <p class="lede">Five businesses get a full year of our top plan, a $4,000 USD value. Answer these and we'll let you know<span id="notifyText"> soon after applications close</span>. It takes about two minutes.</p>
+  </div>
+
+  <form id="app" class="panel" novalidate>
+    <div class="hp" aria-hidden="true">
+      <label for="company_fax">Leave this empty</label>
+      <input type="text" id="company_fax" name="company_fax" tabindex="-1" autocomplete="off">
+    </div>
+
+    <fieldset>
+      <legend>About you</legend>
+      <div class="row">
+        <div class="field" data-req>
+          <label for="name">Your name</label>
+          <input type="text" id="name" name="name" autocomplete="name" maxlength="120">
+          <div class="err">Please add your name.</div>
+        </div>
+        <div class="field">
+          <label for="role">Your role</label>
+          <input type="text" id="role" name="role" autocomplete="organization-title" maxlength="120" placeholder="Owner, manager...">
+        </div>
+      </div>
+      <div class="row">
+        <div class="field" data-req data-type="email">
+          <label for="email">Best email</label>
+          <input type="email" id="email" name="email" autocomplete="email" maxlength="200" inputmode="email">
+          <div class="err">Please enter a valid email.</div>
+        </div>
+        <div class="field" data-req>
+          <label for="phone">Mobile number</label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" maxlength="40" inputmode="tel">
+          <div class="err">Please add a mobile number.</div>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Your business</legend>
+      <div class="field" data-req>
+        <label for="business_name">Business name</label>
+        <input type="text" id="business_name" name="business_name" autocomplete="organization" maxlength="160">
+        <div class="err">Please add your business name.</div>
+      </div>
+      <div class="field">
+        <label for="website">Website <span class="hint">Leave blank if you don't have one.</span></label>
+        <input type="text" id="website" name="website" autocomplete="url" maxlength="300" inputmode="url" placeholder="yourbusiness.com">
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="city">City</label>
+          <input type="text" id="city" name="city" autocomplete="address-level2" maxlength="120">
+        </div>
+        <div class="field" data-req>
+          <label for="country">Country</label>
+          <select id="country" name="country">
+            <option value="">Choose one</option>
+            <option value="US">United States</option>
+            <option value="Canada">Canada</option>
+            <option value="Other">Somewhere else</option>
+          </select>
+          <div class="err">Please choose a country.</div>
+          <div class="warn" id="countryWarn">The giveaway is open to businesses in the US and Canada only.</div>
+        </div>
+      </div>
+      <div class="field" data-req>
+        <label for="industry">Industry</label>
+        <input type="text" id="industry" name="industry" maxlength="160" placeholder="Roofing, dental, real estate...">
+        <div class="err">Please add your industry.</div>
+      </div>
+      <div class="field" data-req data-type="radio" data-name="weekly_volume">
+        <span class="q">Roughly how many calls and/or messages (combined) does your business get in a week?</span>
+        <div class="choices inline">
+          <label class="choice"><input type="radio" name="weekly_volume" value="Under 25"><span>Under 25</span></label>
+          <label class="choice"><input type="radio" name="weekly_volume" value="25-100"><span>25 to 100</span></label>
+          <label class="choice"><input type="radio" name="weekly_volume" value="100-300"><span>100 to 300</span></label>
+          <label class="choice"><input type="radio" name="weekly_volume" value="300+"><span>300+</span></label>
+        </div>
+        <div class="err">Please pick one.</div>
+      </div>
+      <div class="field">
+        <label for="missed_call_handling">What happens right now when you miss a call or message?</label>
+        <textarea id="missed_call_handling" name="missed_call_handling" maxlength="1500"></textarea>
+      </div>
+      <div class="field" data-req data-type="radio" data-name="first_use">
+        <span class="q">What would you want your AI front desk to handle most?</span>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="first_use" value="Answering calls"><span>Answering calls</span></label>
+          <label class="choice"><input type="radio" name="first_use" value="Replying to messages"><span>Replying to messages</span></label>
+          <label class="choice"><input type="radio" name="first_use" value="Booking appointments"><span>Booking appointments</span></label>
+          <label class="choice"><input type="radio" name="first_use" value="Answering common questions"><span>Answering common questions</span></label>
+          <label class="choice"><input type="radio" name="first_use" value="Other"><span>Something else</span></label>
+        </div>
+        <input type="text" id="first_use_other" maxlength="200" placeholder="Tell us what" style="display:none;margin-top:9px" aria-label="Something else: tell us what">
+        <div class="err">Please pick one.</div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>The commitment</legend>
+      <div class="field" data-req data-type="radio" data-name="can_setup_48h">
+        <span class="q">If selected, can you get your account set up and live within 48 hours of being notified?
+          <span class="hint">Setup is self-serve and takes minutes.</span></span>
+        <div class="choices inline">
+          <label class="choice"><input type="radio" name="can_setup_48h" value="yes"><span>Yes</span></label>
+          <label class="choice"><input type="radio" name="can_setup_48h" value="no"><span>No</span></label>
+        </div>
+        <div class="err">Please pick one.</div>
+        <div class="warn" id="setupWarn">Giveaway spots need a yes here. A no ends the application.</div>
+      </div>
+      <div class="field" data-req>
+        <label for="setup_who_when">Who will do the setup, and when in that 48-hour window?</label>
+        <textarea id="setup_who_when" name="setup_who_when" maxlength="1500" placeholder="Me, the morning after I hear back"></textarea>
+        <div class="err">Please tell us who and when.</div>
+      </div>
+      <div class="field" data-req data-type="terms" data-name="agrees_terms">
+        <span class="q">Giveaway terms <span class="hint">Read through to the bottom, tick the box, then answer.</span></span>
+        <div class="terms" id="termsBox" tabindex="0">
+          <h3>LeadQ One-Year Subscription Giveaway: Terms</h3>
+          <ol>
+            <li><b>What you get.</b> Five selected businesses each receive 12 months of the LeadQ Pro plan at no subscription cost, starting the day their account is set up.</li>
+            <li><b>What's covered.</b> The Pro plan's monthly credit pool is included each month. Usage is not unlimited. If you're close to using up the pool, the app will let you know, and you can add a credit card to pay for any extra usage at standard rates.</li>
+            <li><b>Who can apply.</b> Owners or authorized representatives of an operating business in the US or Canada, aged 18 or older. One application per business.</li>
+            <li><b>How to apply.</b> Like the post, follow our page and comment your industry, then submit this application by Monday, December 7, 2026 at 11 pm EST. No purchase is needed.</li>
+            <li><b>How we choose.</b> LeadQ selects 5 businesses and 3 ranked alternates based on the application: fit, volume of customer conversations and readiness to start. This is a selection, not a random draw. Our decision is final.</li>
+            <li><b>48-hour setup rule.</b> Selected businesses are notified by direct message or email on Tuesday, December 8. Within 48 hours of that notice you must create your account, connect at least one channel and have your assistant live. Setup is self-serve and takes minutes. If you miss the deadline, your spot passes to the next alternate.</li>
+            <li><b>Stay active.</b> If your account has no real customer conversations for 30 days in a row, we may end your free year and offer the spot to an alternate. We'll give you 7 days' notice first.</li>
+            <li><b>Other details.</b> The spot can't be transferred, sold or exchanged for cash. After 12 months you can continue on a paid plan or cancel. Nothing renews automatically without your say-so.</li>
+            <li><b>Platforms.</b> This promotion is not sponsored, endorsed or administered by, or associated with, Instagram, Facebook or LinkedIn.</li>
+          </ol>
+          <label class="readrow"><input type="checkbox" id="read_terms"><span>I have read the giveaway terms above.</span></label>
+        </div>
+        <span class="q" style="margin-top:14px">Do you agree to the giveaway terms?</span>
+        <div class="choices inline locked" id="termsChoices">
+          <label class="choice"><input type="radio" name="agrees_terms" value="yes" disabled><span>Yes</span></label>
+          <label class="choice"><input type="radio" name="agrees_terms" value="no" disabled><span>No</span></label>
+        </div>
+        <div class="note" id="termsLockNote">Yes and No unlock once you tick the box at the bottom of the terms.</div>
+        <div class="err">Read the terms, tick the box, then choose Yes or No.</div>
+        <div class="warn" id="termsWarn">We can only accept applications that agree to the terms.</div>
+      </div>
+    </fieldset>
+
+    <button type="submit" class="submit" id="submitBtn">Submit application</button>
+    <div class="formerr" id="formErr" role="alert"></div>
+    <p class="fine">Open to businesses in the US and Canada. We only use your details to review your application and contact you about it.</p>
+  </form>
+
+  <div class="done panel" id="doneOk" role="status">
+    <h2>Application received.</h2>
+    <p>Thanks for throwing your hat in. We'll be in touch<span id="notifyText2"> soon after applications close</span>.</p>
+    <p>Keep an eye on your email and your DMs.</p>
+  </div>
+
+  <div class="done panel" id="doneNo" role="status">
+    <h2>Thanks for your interest.</h2>
+    <p id="doneNoText">The giveaway isn't the right fit this time.</p>
+    <p>You can still try LeadQ free for 7 days.</p>
+    <a class="btn-link" href="https://leadq.co">Go to leadq.co</a>
+  </div>
+</div>
+
+<script>
+(function () {
+  // ---- Settings you can change ----
+  var CONFIG = {
+    webhookUrl: 'https://n8n.leadq.co/webhook/founding5-apply',
+    notifyDay: 'on Tuesday, December 8'      // e.g. 'Tuesday'. Empty shows "soon after applications close".
+  };
+  // ---------------------------------
+
+  var form = document.getElementById('app');
+  var btn = document.getElementById('submitBtn');
+  var formErr = document.getElementById('formErr');
+
+  if (CONFIG.notifyDay) {
+    document.getElementById('notifyText').textContent = ' ' + CONFIG.notifyDay;
+    document.getElementById('notifyText2').textContent = ' ' + CONFIG.notifyDay;
+  }
+  var readTerms = document.getElementById('read_terms');
+  var termsChoices = document.getElementById('termsChoices');
+  readTerms.addEventListener('change', function () {
+    var on = readTerms.checked;
+    termsChoices.classList.toggle('locked', !on);
+    document.getElementById('termsLockNote').style.display = on ? 'none' : 'block';
+    var rs = termsChoices.querySelectorAll('input');
+    for (var i = 0; i < rs.length; i++) { rs[i].disabled = !on; if (!on) rs[i].checked = false; }
+    if (!on) document.getElementById('termsWarn').classList.remove('show');
+  });
+
+  function radio(name) {
+    var el = form.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : '';
+  }
+  function val(id) { return (document.getElementById(id).value || '').trim(); }
+
+  var otherBox = document.getElementById('first_use_other');
+  form.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.name === 'first_use') { otherBox.style.display = radio('first_use') === 'Other' ? 'block' : 'none'; }
+    if (t.name === 'can_setup_48h') { document.getElementById('setupWarn').classList.toggle('show', t.value === 'no'); }
+    if (t.name === 'agrees_terms') { document.getElementById('termsWarn').classList.toggle('show', t.value === 'no'); }
+    if (t.id === 'country') { document.getElementById('countryWarn').classList.toggle('show', t.value === 'Other'); }
+    var f = t.closest ? t.closest('.field') : null;
+    if (f) f.classList.remove('invalid');
+  });
+  form.addEventListener('input', function (e) {
+    var f = e.target.closest ? e.target.closest('.field') : null;
+    if (f) f.classList.remove('invalid');
+  });
+
+  function validate() {
+    var firstBad = null;
+    var fields = form.querySelectorAll('.field[data-req]');
+    for (var i = 0; i < fields.length; i++) {
+      var f = fields[i], ok = true;
+      var type = f.getAttribute('data-type');
+      if (type === 'terms') {
+        ok = readTerms.checked && radio('agrees_terms') !== '';
+      } else if (type === 'radio') {
+        ok = radio(f.getAttribute('data-name')) !== '';
+      } else {
+        var input = f.querySelector('input, select, textarea');
+        var v = (input.value || '').trim();
+        ok = v !== '';
+        if (ok && type === 'email') ok = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
+      }
+      f.classList.toggle('invalid', !ok);
+      if (!ok && !firstBad) firstBad = f;
+    }
+    if (firstBad) {
+      firstBad.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      var focusEl = firstBad.querySelector('input, select, textarea');
+      if (focusEl) { try { focusEl.focus({ preventScroll: true }); } catch (err) { focusEl.focus(); } }
+    }
+    return !firstBad;
+  }
+
+  function show(id, text) {
+    form.style.display = 'none';
+    document.getElementById('intro').style.display = 'none';
+    var el = document.getElementById(id);
+    if (text) document.getElementById('doneNoText').textContent = text;
+    el.style.display = 'block';
+    window.scrollTo(0, 0);
+  }
+
+  function sourceTag() {
+    try {
+      var p = new URLSearchParams(window.location.search);
+      return (p.get('src') || p.get('utm_source') || '').slice(0, 200);
+    } catch (err) { return ''; }
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    formErr.classList.remove('show');
+    if (!validate()) return;
+
+    if (val('country') === 'Other') {
+      return show('doneNo', 'The giveaway is open to businesses in the US and Canada only.');
+    }
+    if (radio('can_setup_48h') === 'no') {
+      return show('doneNo', 'Giveaway spots are for businesses that can get set up within 48 hours.');
+    }
+    if (radio('agrees_terms') === 'no') {
+      return show('doneNo', 'We can only accept applications that agree to the giveaway terms.');
+    }
+
+    var firstUse = radio('first_use');
+    if (firstUse === 'Other' && otherBox.value.trim()) firstUse = 'Other: ' + otherBox.value.trim();
+
+    var data = new URLSearchParams();
+    data.set('name', val('name'));
+    data.set('role', val('role'));
+    data.set('email', val('email'));
+    data.set('phone', val('phone'));
+    data.set('business_name', val('business_name'));
+    data.set('website', val('website'));
+    data.set('city', val('city'));
+    data.set('country', val('country'));
+    data.set('industry', val('industry'));
+    data.set('weekly_volume', radio('weekly_volume'));
+    data.set('missed_call_handling', val('missed_call_handling'));
+    data.set('first_use', firstUse);
+    data.set('can_setup_48h', radio('can_setup_48h'));
+    data.set('setup_who_when', val('setup_who_when'));
+    data.set('agrees_terms', radio('agrees_terms'));
+    data.set('company_fax', document.getElementById('company_fax').value);
+    data.set('source', sourceTag());
+
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+
+    fetch(CONFIG.webhookUrl, { method: 'POST', body: data })
+      .then(function (res) {
+        if (!res.ok) throw new Error('http');
+        return res.json();
+      })
+      .then(function (out) {
+        if (out && out.ok) { show('doneOk'); return; }
+        throw new Error((out && out.error) || 'rejected');
+      })
+      .catch(function (err) {
+        btn.disabled = false;
+        btn.textContent = 'Submit application';
+        var msg = err && err.message && err.message !== 'http' && err.message !== 'rejected' && err.message.indexOf('Failed') !== 0 && err.message.indexOf('NetworkError') !== 0 && err.message.indexOf('Load failed') !== 0
+          ? err.message
+          : "That didn't go through. Please check your connection and try again. Your answers are still here.";
+        formErr.textContent = msg;
+        formErr.classList.add('show');
+      });
+  });
+})();
+</script>
+</body>
+</html>
