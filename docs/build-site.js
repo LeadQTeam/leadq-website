@@ -295,11 +295,13 @@ const mkt = (na, wa) => (wa == null
   ? na
   : `<span data-na-only>${na}</span><span data-wa-only hidden>${wa}</span>`);
 
-/* plan cards, shared by home and pricing */
+/* plan cards (only the pricing page uses them now). The hidden .billed line under each price is
+   filled by site.js when the pricing page's Monthly / Yearly switch is on Yearly. */
 const plans = `<div class="plans">
       <div class="plan" data-plan="starter">
         <h3 data-plan-name="starter">Starter</h3><p class="for">Solo, or just trying it out</p>
         <div class="amt"><span data-price="starter">$59</span><small> <span data-code>USD</span> /mo</small></div>
+        <p class="billed" data-billed="starter" hidden></p>
         <ul><li><span data-cell="starter.credits">20,000</span> credits a month</li><li data-na-only>1 seat</li><li data-na-only>1 text-based channel (no voice)</li><li data-wa-only hidden>3 seats</li><li data-wa-only hidden>1 channel</li><li>Booking, calendar and reminders</li><li>Calendar sync with Google and Outlook</li><li>Follow-ups, custom fields, profiles</li><li>Assistant, FAQ and lead capture</li></ul>
         <a class="btn btn-ghost btn-block" href="${SIGNUP}&plan=starter">Choose Starter</a>
       </div>
@@ -307,12 +309,14 @@ const plans = `<div class="plans">
         <span class="flag">Most popular</span>
         <h3 data-plan-name="growth">Growth</h3><p class="for">Multi-channel assistant for a growing business</p>
         <div class="amt"><span data-price="growth">$149</span><small> <span data-code>USD</span> /mo</small></div>
+        <p class="billed" data-billed="growth" hidden></p>
         <ul><li><span data-cell="growth.credits">45,000</span> credits a month</li><li><span data-cell="growth.seats">3</span> seats</li><li data-na-only>1 phone number</li><li><span data-cell="growth.channels" data-unit="text-based channel">3 text-based channels</span> (no voice)</li><li>Booking, calendar and reminders</li><li>Follow-ups, custom fields, profiles</li><li>Calendar sync with Google and Outlook</li></ul>
         <a class="btn btn-primary btn-block" href="${SIGNUP}&plan=growth">Start with Growth</a>
       </div>
       <div class="plan" data-plan="pro">
         <h3 data-plan-name="pro">Pro</h3><p class="for">${mkt("Live voice receptionist, high volume, insights &amp; reporting", "High volume, every channel, insights &amp; reporting")}</p>
         <div class="amt"><span data-price="pro">$399</span><small> <span data-code>USD</span> /mo</small></div>
+        <p class="billed" data-billed="pro" hidden></p>
         <p class="plus" data-plus>Everything in Growth, plus:</p>
         <ul><li><span data-cell="pro.credits">120,000</span> credits a month</li><li><span data-cell="pro.seats">10</span> seats</li><li data-na-only>2 phone numbers</li><li data-needs-a2p>A2P registration fee waived</li><li class="voice" data-needs-voice>AI voice receptionist</li><li data-pro-channels>All channels</li><li>Contact Summary</li><li>Insights and reporting</li><li>Claude connector</li><li>Priority support</li></ul>
         <a class="btn btn-ghost btn-block" href="${SIGNUP}&plan=pro">Choose Pro</a>
@@ -382,7 +386,7 @@ const sheetDetail = phone({
 const homeFaq = [
   ["What's a credit?", "Credits are how LeadQ measures usage. Everything the assistant does on every channel draws from one monthly pool, so there's no per-channel math to do. Run low and you top up in one tap. WhatsApp's own conversation fees are billed by Meta, on your WhatsApp Business account."],
   ["What happens if I run out of credits?", "Your assistant stops replying until your pool resets or you top up. Topping up takes one tap in the app, and it picks straight back up."],
-  ["Is there a contract?", "No. Plans are month to month, and you can cancel whenever you want from inside the app. If you cancel, we release any phone numbers on the account."],
+  ["Is there a contract?", "No. Pay monthly, or yearly on Growth and Pro for two months free. Cancel whenever you want from inside the app, and your plan runs to the end of the period you paid for. If you cancel, we release any phone numbers on the account."],
   ["Do I need to register for texting?", "In the US, business texting needs A2P registration. We guide you through it inside the app. Canada doesn't need it, and the UAE runs on WhatsApp instead."],
   ["Can I keep my WhatsApp number?", "Yes. Connect a new number or bring the one your customers already message."],
   ["Can I take over a conversation?", "Any time. Pause the assistant for one contact or a whole channel, reply yourself, then hand it back."],
@@ -786,7 +790,7 @@ const no = '<span class="no">No</span>';
 page({
   file: "pricing.html",
   title: "Pricing | LeadQ",
-  desc: "LeadQ plans in your local currency. Starter, Growth and Pro, each with a monthly credit pool that covers every channel. Month to month, cancel anytime.",
+  desc: "LeadQ plans in your local currency. Starter, Growth and Pro, each with a monthly credit pool that covers every channel. Monthly or yearly, cancel anytime.",
   ogDesc: "Three plans in your local currency, one credit pool for every channel, and the AI Receptionist included in Pro.",
   canonical: "https://www.leadq.co/pricing.html",
   bodyAttr: 'style="--c:#2fc6e8;--c2:#4d86ff"',
@@ -797,6 +801,7 @@ page({
     <div class="price-top">
       <h1 class="h-hero">Plans, priced for your market.</h1>
       <p class="lead">Every plan includes the full AI front desk and one credit pool for all your usage, for less than it costs to staff one. Shown in your local currency, never a conversion.</p>
+      <div class="bill-cycle" role="group" aria-label="Billing" data-cycle-switch><button type="button" data-cycle="monthly" aria-pressed="true">Monthly</button><button type="button" data-cycle="yearly" aria-pressed="false">Yearly <span class="bill-save">2 months free</span></button></div>
     </div>
     ${plans}
     <p class="plans-note">Create your account, then subscribe inside the app. No contracts, cancel anytime.</p>
@@ -854,14 +859,14 @@ page({
       <div class="tbox full">
         <h2>Add-ons. This is the whole menu.</h2>
         <table>
-          <tr><td>Extra phone number<small>Monthly</small></td><td data-addon="number">$8 USD/mo</td></tr>
-          <tr><td>Extra seat<small>Monthly</small></td><td data-addon="seat">$15 USD/mo</td></tr>
+          <tr><td>Extra phone number<small data-addon-cycle="number">Monthly</small></td><td data-addon="number">$8 USD/mo</td></tr>
+          <tr><td>Extra seat<small data-addon-cycle="seat">Monthly</small></td><td data-addon="seat">$15 USD/mo</td></tr>
           <tr><td>Extra business or location<small>Separate Pro plan, monthly. With Pro</small></td><td data-addon="workspace">$299 USD/mo</td></tr>
           <tr><td>SMS activation, A2P<small>One-time, US only. Waived with Pro</small></td><td data-addon="a2p">$99 USD once</td></tr>
         </table>
       </div>
     </div>
-    <p class="fine-print">Month to month. No contracts, cancel anytime. Your monthly credits cover every channel and reset each cycle. Credits you buy never expire. If your subscription ends, we release any phone numbers on it.</p>
+    <p class="fine-print"><span data-monthly-only>Month to month. </span>No contracts, cancel anytime. Your monthly credits cover every channel and reset each cycle. Credits you buy never expire. If your subscription ends, we release any phone numbers on it.</p>
   </div>
 </section>
 

@@ -30,7 +30,12 @@ const PACK_CREDITS = { small: 10000, standard: 25000, large: 60000, bulk: 150000
 
    addons.workspace: another business on its own Pro plan, for Pro owners (founder, 2026-11-07).
    What leadq-app charges is EXTRA_WS_PRICES in api/_lib/prices.ts, and the app's
-   test/extra-workspace.test.mjs fails if this disagrees. */
+   test/extra-workspace.test.mjs fails if this disagrees.
+
+   yearly / addonsYearly: what a YEAR costs (founder, 2026-11-30). Growth and Pro only, two months
+   free; Starter and the UAE have none, and a market without `yearly` gets no Monthly / Yearly
+   switch. Extras on a yearly plan are billed yearly at twelve months; the extra business stays
+   monthly. What leadq-app charges is ANNUAL_PRICES in api/_lib/prices.ts. */
 const MARKETS = {
   US:  { label: "United States", cur: "$",   code: "USD", pos: "pre",  per: "/mo", hasSMS: true,  hasVoice: true,  waFirst: false, naOnly: true,
          plans: ["starter","growth","pro"],
@@ -39,7 +44,9 @@ const MARKETS = {
          channels:{ starter: "1", growth: "3", pro: "All" },
          creditsNote: "So Growth's 45,000 credits is around 550 AI conversations, or any mix of texts, calls and email. WhatsApp's own conversation fees are billed by Meta, on your WhatsApp Business account.",
          tiers: { starter: 59,  growth: 149, pro: 399 },
+         yearly: { growth: 1490, pro: 3990 },
          addons: { number: 8,    seat: 15, a2p: 99, workspace: 299 },
+         addonsYearly: { number: 96, seat: 180 },
          packs: { small: 25, standard: 55, large: 120, bulk: 270 } },
   CA:  { label: "Canada",        cur: "$",   code: "CAD", pos: "pre",  per: "/mo", hasSMS: true,  hasVoice: true,  waFirst: false, naOnly: true,
          plans: ["starter","growth","pro"],
@@ -48,7 +55,9 @@ const MARKETS = {
          channels:{ starter: "1", growth: "3", pro: "All" },
          creditsNote: "So Growth's 45,000 credits is around 550 AI conversations, or any mix of texts, calls and email. WhatsApp's own conversation fees are billed by Meta, on your WhatsApp Business account.",
          tiers: { starter: 79,  growth: 199, pro: 499 },
+         yearly: { growth: 1990, pro: 4990 },
          addons: { number: 10,   seat: 19, a2p: null, workspace: 379 },
+         addonsYearly: { number: 120, seat: 228 },
          packs: { small: 35, standard: 75, large: 165, bulk: 369 } },
   /* UAE, revised 2026-09-23. Two tiers, not three: Growth exists to sell a phone number and
      texting, so outside North America it has nothing left to sell and the app already hides it.
@@ -122,22 +131,66 @@ function swapText(el, v, animate) {
   }, 180);
 }
 
+/* Monthly or yearly, from the pricing page's switch. Every other page only ever shows Monthly,
+   and so does a market with no yearly prices, whatever the switch was left on. */
+let CYCLE = "monthly";
+
+/* The plan prices and add-ons, for the market AND the cycle, so the switch can redraw them
+   without re-running the rest of the market. */
+function applyPrices(animate) {
+  const m = MARKETS[MKT];
+  const yr = CYCLE === "yearly" && !!m.yearly;
+  /* A yearly plan is shown by the month, rounded DOWN to whole units, with what it bills a year
+     under it. Starter has no yearly price, so it keeps its monthly one and says so. */
+  $$("[data-price]").forEach((el) => {
+    const y = yr && m.yearly[el.dataset.price];
+    swapText(el, amount(m, y ? Math.floor(y / 12) : m.tiers[el.dataset.price]), animate);
+  });
+  $$("[data-billed]").forEach((el) => {
+    el.hidden = !yr;
+    if (!yr) return;
+    const y = m.yearly[el.dataset.billed];
+    el.textContent = y ? `Billed ${money(m, y)} yearly` : "Billed monthly";
+  });
+  /* Extras on a yearly plan bill yearly; the extra business is its own monthly Pro plan. */
+  const addonYr = (k) => (yr && m.addonsYearly && m.addonsYearly[k]) || null;
+  $$("[data-addon]").forEach((el) => {
+    const k = el.dataset.addon;
+    const v = m.addons[k];
+    const row = el.closest("tr");
+    if (row) row.hidden = v == null;
+    if (v == null) return;
+    const y = addonYr(k);
+    const suffix = k === "a2p" ? " once" : y ? "/yr" : m.per;
+    swapText(el, money(m, y || v) + suffix, animate);
+  });
+  $$("[data-addon-cycle]").forEach((el) => { el.textContent = addonYr(el.dataset.addonCycle) ? "Yearly" : "Monthly"; });
+  $$("[data-monthly-only]").forEach((el) => { el.hidden = yr; });
+  $$("[data-cycle-switch]").forEach((el) => { el.hidden = !m.yearly; });
+  $$("[data-cycle]").forEach((b) => { b.setAttribute("aria-pressed", String(b.dataset.cycle === (yr ? "yearly" : "monthly"))); });
+  /* The plan picked here reaches the app as ?plan=; a yearly pick also carries cycle=annual. */
+  $$(".plan[data-plan] a[href*='plan=']").forEach((a) => {
+    const base = a.getAttribute("href").replace(/&cycle=annual/g, "");
+    a.setAttribute("href", yr && m.yearly[a.closest(".plan").dataset.plan] ? base + "&cycle=annual" : base);
+  });
+}
+
+function initCycle() {
+  $$("[data-cycle]").forEach((b) => b.addEventListener("click", () => {
+    if (CYCLE === b.dataset.cycle) return;
+    CYCLE = b.dataset.cycle;
+    applyPrices(true);
+  }));
+}
+
 function applyMarket(animate) {
   const m = MARKETS[MKT];
-  $$("[data-price]").forEach((el) => swapText(el, amount(m, m.tiers[el.dataset.price]), animate));
+  applyPrices(animate);
   $$("[data-code]").forEach((el) => { el.textContent = m.code; });
   $$("[data-price-sentence]").forEach((el) => {
     el.textContent = `Plans start at ${money(m, m.tiers[el.dataset.priceSentence])} a month. No receptionist hours to cover.`;
   });
   $$("[data-pack]").forEach((el) => swapText(el, money(m, m.packs[el.dataset.pack]), animate));
-  $$("[data-addon]").forEach((el) => {
-    const v = m.addons[el.dataset.addon];
-    const row = el.closest("tr");
-    if (row) row.hidden = v == null;
-    if (v == null) return;
-    const suffix = el.dataset.addon === "a2p" ? " once" : m.per;
-    swapText(el, money(m, v) + suffix, animate);
-  });
   $$("[data-needs-sms]").forEach((el) => { el.hidden = !m.hasSMS; });
   /* Pro includes the A2P fee, so its card says so wherever there is a fee to include. */
   $$("[data-needs-a2p]").forEach((el) => { el.hidden = m.addons.a2p == null; });
@@ -696,6 +749,7 @@ function initEnquiry() {
 document.addEventListener("DOMContentLoaded", () => {
   initNav();
   initMarket();
+  initCycle();
   initChat();
   initVideo();
   initDemos();
