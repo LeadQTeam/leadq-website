@@ -73,7 +73,7 @@
   <div id="intro">
     <span class="eyebrow">One-Year Subscription Giveaway</span>
     <h1>12 months of LeadQ Pro. <span>Free.</span></h1>
-    <p class="lede">Five businesses get a full year of our top plan, a $4,000 USD value. Seven quick questions, about one minute.</p>
+    <p class="lede">Five businesses get a full year of our top plan, a $4,000 USD value. Six quick questions, about one minute.</p>
   </div>
 
   <form id="app" class="panel" novalidate>
@@ -101,15 +101,6 @@
       <input type="text" id="business_name" maxlength="160" autocomplete="organization" enterkeyhint="next">
     </div>
 
-    <div class="step" data-key="country" data-kind="choice">
-      <span class="q">Where is your business?</span>
-      <div class="choices">
-        <button type="button" class="choice" data-v="US">United States</button>
-        <button type="button" class="choice" data-v="Canada">Canada</button>
-        <button type="button" class="choice" data-v="Other">Somewhere else</button>
-      </div>
-    </div>
-
     <div class="step" data-key="name" data-kind="text">
       <label class="q" for="name">What's your name?</label>
       <input type="text" id="name" maxlength="120" autocomplete="name" enterkeyhint="next">
@@ -132,7 +123,7 @@
           <ol>
             <li><b>What you get.</b> Five selected businesses each receive 12 months of the LeadQ Pro plan at no subscription cost, starting the day their account is set up.</li>
             <li><b>What's covered.</b> The Pro plan's monthly credit pool is included each month. Usage is not unlimited. If you're close to using up the pool, the app will let you know, and you can add a credit card to pay for any extra usage at standard rates.</li>
-            <li><b>Who can apply.</b> Owners or authorized representatives of an operating business in the US or Canada, aged 18 or older. One application per business.</li>
+            <li><b>Who can apply.</b> Owners or authorized representatives of an operating business in the United States, aged 18 or older. One application per business.</li>
             <li><b>How to apply.</b> Submit this application by Monday, December 7, 2026 at 11 pm EST. No purchase is needed, and no like, follow or comment is required.</li>
             <li><b>How we choose.</b> LeadQ selects 5 businesses and 3 ranked alternates based on the application: fit, volume of customer conversations and readiness to start. This is a selection, not a random draw. Our decision is final.</li>
             <li><b>48-hour setup rule.</b> Selected businesses are notified by direct message or email on Tuesday, December 8. Within 48 hours of that notice you must create your account, connect at least one channel and have your assistant live. Setup is self-serve and takes minutes. If you miss the deadline, your spot passes to the next alternate.</li>
@@ -149,7 +140,7 @@
       <button type="button" class="back" id="backBtn" style="display:none">Back</button>
       <button type="button" class="btn" id="nextBtn">Next</button>
     </div>
-    <p class="fine">Open to businesses in the US and Canada. We only use your details to review your application and contact you about it.</p>
+    <p class="fine">Open to businesses in the United States. We only use your details to review your application and contact you about it.</p>
   </form>
 
   <div class="done panel" id="doneOk" role="status">
@@ -161,7 +152,7 @@
 
   <div class="done panel" id="doneNo" role="status">
     <h2>Thanks for your interest.</h2>
-    <p>The giveaway is open to businesses in the US and Canada only.</p>
+    <p>The giveaway is open to businesses in the United States only.</p>
     <p>You can still try LeadQ free for 7 days.</p>
     <a class="btn-link" href="https://www.leadq.co/">Go to leadq.co</a>
   </div>
@@ -246,7 +237,7 @@
     data.set('email', answers.email || '');
     data.set('phone', answers.phone || '');
     data.set('business_name', answers.business_name || '');
-    data.set('country', answers.country || '');
+    data.set('country', 'US');
     data.set('industry', answers.industry || '');
     data.set('weekly_volume', answers.weekly_volume || '');
     data.set('can_setup_48h', 'yes');
