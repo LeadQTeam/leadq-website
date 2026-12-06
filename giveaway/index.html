@@ -168,6 +168,17 @@
   var err = document.getElementById('err'), barFill = document.getElementById('barFill'), count = document.getElementById('count');
   var agree = document.getElementById('agree');
   var answers = {}, i = 0, sending = false;
+  var STEP_URL = 'https://n8n.leadq.co/webhook/giveaway-step';
+  var sid = Math.random().toString(36).slice(2, 10) + Date.now().toString(36), seen = {};
+  function track(n, name) {
+    try {
+      if (seen[n]) return; seen[n] = true;
+      var d = new URLSearchParams();
+      d.set('session', sid); d.set('step', String(n)); d.set('step_name', name || ''); d.set('source', sourceTag());
+      if (navigator.sendBeacon && navigator.sendBeacon(STEP_URL, d)) return;
+      fetch(STEP_URL, { method: 'POST', body: d, keepalive: true }).catch(function () {});
+    } catch (e) {}
+  }
 
   function kind() { return steps[i].getAttribute('data-kind'); }
   function key() { return steps[i].getAttribute('data-key'); }
@@ -185,6 +196,7 @@
     nextBtn.disabled = k === 'terms' && !agree.checked;
     var inp = input();
     if (inp && focus) { try { inp.focus(); } catch (e) {} }
+    track(i + 1, key() || k);
   }
 
   function finishNo() {
@@ -252,6 +264,7 @@
       .then(function (res) { if (!res.ok) throw new Error('http'); return res.json(); })
       .then(function (out) {
         if (out && out.ok) {
+          track(steps.length + 1, 'submitted');
           form.style.display = 'none'; document.getElementById('intro').style.display = 'none';
           document.getElementById('doneOk').style.display = 'block'; window.scrollTo(0, 0); return;
         }
