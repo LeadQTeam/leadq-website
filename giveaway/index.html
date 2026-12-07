@@ -42,8 +42,11 @@
   input[type=text], input[type=email], input[type=tel] { width:100%; background:var(--panel-2); color:var(--text); border:1px solid var(--line); border-radius:12px; padding:15px 14px; font:inherit; font-size:18px; }
   input:focus { outline:2px solid var(--blue-hi); outline-offset:1px; border-color:transparent; }
   .choices { display:grid; gap:10px; }
+  .choices.two { grid-template-columns:1fr 1fr; }
+  .choices.two .choice { padding:15px 12px; font-size:16px; }
   .choice { width:100%; text-align:left; background:var(--panel-2); color:var(--text); border:1px solid var(--line); border-radius:12px; padding:15px 14px; font:inherit; font-size:17px; font-weight:600; cursor:pointer; }
-  .choice:hover, .choice.sel { border-color:var(--blue-hi); background:rgba(53,116,184,.2); }
+  .choice.sel { border-color:var(--blue-hi); background:rgba(53,116,184,.2); }
+  @media (hover:hover) { .choice:hover { border-color:var(--blue-hi); background:rgba(53,116,184,.2); } }
   .nav { display:flex; gap:10px; margin-top:18px; }
   .btn { flex:1; background:var(--blue); color:#fff; border:0; border-radius:12px; padding:15px 18px; font:inherit; font-weight:700; font-size:17px; cursor:pointer; }
   .btn:hover { background:var(--blue-hi); }
@@ -71,15 +74,29 @@
   <a href="https://www.leadq.co/"><img class="logo" src="/img/brand/leadq-logo-dark-bg-640.png" alt="LeadQ" width="640" height="222"></a>
 
   <div id="intro">
-    <span class="eyebrow">One-Year Subscription Giveaway</span>
-    <h1>12 months of LeadQ Pro. <span>Free.</span></h1>
-    <p class="lede">Five businesses get a full year of our top plan, a $4,000 USD value. Six quick questions, about one minute.</p>
+    <span class="eyebrow">Business owners</span>
+    <h1>$20,000 giveaway. <span>Apply here.</span></h1>
+    <p class="lede">Five business owners each get a full year of LeadQ Pro, worth $4,000 USD. Six quick questions, about one minute.</p>
   </div>
 
   <form id="app" class="panel" novalidate>
     <div class="hp" aria-hidden="true"><label for="company_fax">Leave this empty</label><input type="text" id="company_fax" name="company_fax" tabindex="-1" autocomplete="off"></div>
 
     <div class="prog"><div class="bar"><i id="barFill"></i></div><div class="count" id="count">1 of 8</div></div>
+
+    <div class="step" data-key="industry" data-kind="choice">
+      <span class="q">What kind of business do you run?</span>
+      <div class="choices two">
+        <button type="button" class="choice" data-v="Home services">Home services</button>
+        <button type="button" class="choice" data-v="Restaurant or food">Restaurant or food</button>
+        <button type="button" class="choice" data-v="Health and wellness">Health and wellness</button>
+        <button type="button" class="choice" data-v="Real estate">Real estate</button>
+        <button type="button" class="choice" data-v="Professional services">Professional services</button>
+        <button type="button" class="choice" data-v="Retail">Retail</button>
+        <button type="button" class="choice" data-v="Automotive">Automotive</button>
+        <button type="button" class="choice" data-v="Other">Something else</button>
+      </div>
+    </div>
 
     <div class="step" data-key="weekly_volume" data-kind="choice">
       <span class="q">Roughly how many calls and/or messages (combined) does your business get in a week?</span>
@@ -89,11 +106,6 @@
         <button type="button" class="choice" data-v="100-300">100 to 300</button>
         <button type="button" class="choice" data-v="300+">300+</button>
       </div>
-    </div>
-
-    <div class="step" data-key="industry" data-kind="text">
-      <label class="q" for="industry">What industry are you in?</label>
-      <input type="text" id="industry" maxlength="160" placeholder="Roofing, dental, real estate..." autocomplete="off" enterkeyhint="next">
     </div>
 
     <div class="step" data-key="business_name" data-kind="text">
@@ -172,7 +184,7 @@
   var sid = Math.random().toString(36).slice(2, 10) + Date.now().toString(36), seen = {};
   function track(n, name) {
     try {
-      if (seen[n]) return; seen[n] = true;
+      var sk = n + ':' + (name || ''); if (seen[sk]) return; seen[sk] = true;
       var d = new URLSearchParams();
       d.set('session', sid); d.set('step', String(n)); d.set('step_name', name || ''); d.set('source', sourceTag());
       if (navigator.sendBeacon && navigator.sendBeacon(STEP_URL, d)) return;
@@ -279,6 +291,7 @@
   }
 
   show(0, false);
+  [5, 15].forEach(function (sec) { setTimeout(function () { if (document.visibilityState !== 'hidden') track(0, 't' + sec); }, sec * 1000); });
 })();
 </script>
 </body>
