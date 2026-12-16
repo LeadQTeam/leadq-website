@@ -1460,7 +1460,7 @@ function legal(file, title, updatedFallback, desc, opts = {}) {
    and user tokens; account closure purges contacts and messages; the inbox can delete a thread.
    The retention section's anchor is what Meta's "data deletion instructions URL" field points at. */
 legal("privacy-policy.html", "Privacy Policy", "Last updated: September 2026", "LeadQ's privacy policy outlining how we collect, use, and protect your personal information.", {
-  updated: "Last updated: October 2026",
+  updated: "Last updated: December 2026",
   add: [
     {
       before: "Data Security",
@@ -1472,6 +1472,28 @@ legal("privacy-policy.html", "Privacy Policy", "Last updated: September 2026", "
       before: "Data Security",
       h: "Retention and Deletion of Facebook and Instagram Data",
       body: `<p>We keep the access token only while your Page or account stays connected. You can disconnect at any time from your LeadQ dashboard, which stops our access and deletes the stored token. Leads and conversations stay in your LeadQ account until you delete them or close your account, at which point we delete them from our systems. You can also remove LeadQ from your Facebook settings under Business Integrations, or ask us to delete your data by emailing <a href="mailto:info@leadq.co">info@leadq.co</a>.</p>`,
+    },
+    {
+      before: "Data Security",
+      h: "WhatsApp Data",
+      body: `<p>When a business connects its WhatsApp Business account to LeadQ, we receive the messages sent to and from that number, the phone numbers and profile names of the people who message it, and the business's message templates and phone number details. We use this data only to show the business its conversations, to write and send replies on the business's behalf, and to manage its message templates. Messages are processed by our AI provider as described in the section on our use of AI above. We do not sell this data or use it for advertising.</p>`,
+    },
+    {
+      before: "Data Security",
+      h: "Service Providers",
+      body: `<p>We use the following companies to run LeadQ. Each one processes data only to provide its service to us.</p>
+        <ul>
+          <li><strong>Meta Platforms, Inc.:</strong> delivers WhatsApp, Messenger and Instagram messages.</li>
+          <li><strong>Anthropic, PBC (United States):</strong> our AI provider, which writes assistant replies.</li>
+          <li><strong>Supabase, Inc. (United States):</strong> database and application hosting.</li>
+          <li><strong>Hetzner Online GmbH (United States):</strong> server hosting for our automation system.</li>
+          <li><strong>Resend, Inc. (United States):</strong> email delivery.</li>
+        </ul>`,
+    },
+    {
+      before: "Data Security",
+      h: "Requests from Public Authorities",
+      body: `<p>LeadQ Inc. discloses customer data to a public authority only when legally required. Before responding, we review each request to confirm it is lawful and valid; we challenge requests we believe are unlawful, overbroad, or improperly issued; we disclose only the minimum data needed to comply; and we keep a written record of each request, our response, the legal basis, and who was involved. Where the law allows, we notify the affected business before disclosure.</p>`,
     },
   ],
 });
