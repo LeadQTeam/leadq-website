@@ -93,30 +93,25 @@ for (const dead of ["sheet-phones", 'class="desk"'])
   ok(`no leftover markup: ${dead}`, !home.includes(dead))
 ok("no rule targets the removed second phone", !/sheet-phones \.phone:nth-child\(2\)/.test(css))
 
-// ── the UAE is a different product, not a discount ───────────────────────────
+// ── the UAE: the same three plans, but WhatsApp-first ────────────────────────
 // No SMS, and no voice at all: AI voice agents are not permitted on UAE networks, so nothing
 // may advertise one there. These pin the data, since the rendering is proven in browser.test.
 const js = read("site.js")
 const uae = js.slice(js.indexOf("UAE: {"), js.indexOf("};", js.indexOf("UAE: {")))
-/* Starter means Starter everywhere: the Starter AED price was re-priced to 549 on 2026-09-23,
-   so the site, the app, Stripe checkout and the invoice all say the same word. It briefly ran
-   as the Growth price labelled Starter, which billed correctly but renamed every receipt. */
-ok("its entry tier is the starter plan, which is the price customers see named", !uae.includes("planNames"))
+ok("its tiers use their own names, Starter, Growth and Pro", !uae.includes("planNames"))
 ok("no SMS", /hasSMS: false/.test(uae))
 ok("no voice, flagged separately from SMS", /hasVoice: false/.test(uae))
-ok("Starter is AED 549 and Pro AED 999", /starter: 549/.test(uae) && /pro: 999/.test(uae))
 ok("no phone number add-on", /number: null/.test(uae))
-
-/* The pools and seats the SITE promises have to be the ones the APP grants. The app is the
-   authority (api/_lib/limits.ts, AE_POOLS); this is its mirror, and a mismatch here is a
-   customer being sold something they will not get. */
-/* A credit is about a cent since the pricing switch of 2026-12-17: every pool is a tenth of the
-   15,000 / 45,000 it was, at the same AED prices. */
-ok("Starter's pool matches the app's AE_POOLS", /credits: \{ starter: 1500,/.test(uae))
-ok("the whole pool table matches the app", uae.includes("credits: { starter: 1500, growth: 4500, pro: 4500 }"))
-ok("the entry tier is one channel, like the app grants", uae.includes('channels:{ starter: "1", growth: "3"'))
-ok("Starter carries Growth's 3 seats, because it is Growth repriced", /seats:   \{ starter: 3/.test(uae))
-ok("the credits note is sized on the real pools", /1,500 credits is around 140 AI conversations a month, and Pro's 4,500 is around 425/.test(uae))
+/* Since 2026-12-17 (founder) the UAE sells Starter, Growth and Pro like North America, priced in
+   AED, with North America's pools, seats and channel counts. Monthly only. */
+ok("the UAE sells three plans", /plans: \["starter","growth","pro"\]/.test(uae))
+ok("Starter AED 179, Growth AED 549, Pro AED 949", uae.includes("tiers: { starter: 179, growth: 549, pro: 949 }"))
+ok("no yearly prices in the UAE", !/yearly:/.test(uae))
+ok("the extra business is AED 729", /workspace: 729 \}/.test(uae))
+ok("the UAE pools are North America's", uae.includes("credits: { starter: 2000, growth: 4000, pro: 8000 }"))
+ok("seats 1 / 3 / 10", uae.includes("seats:   { starter: 1, growth: 3, pro: 10 }"))
+ok("Starter 2 channels, Growth and Pro all", uae.includes('channels:{ starter: "2", growth: "All", pro: "All" }'))
+ok("the credits note is sized on the new pool, with no calls or texts in it", /Growth's 4,000 credits is around 500 AI conversations a month\./.test(uae) && !/calls|texts/.test(uae.slice(uae.indexOf("creditsNote"), uae.indexOf("tiers:"))))
 
 // Both markets have to stay whole: US must keep everything the UAE drops.
 const us = js.slice(js.indexOf("US:  {"), js.indexOf("CA:  {"))
@@ -125,20 +120,23 @@ ok("the US still has SMS and voice", /hasSMS: true/.test(us) && /hasVoice: true/
 ok("the US still sells three plans", /plans: \["starter","growth","pro"\]/.test(us))
 
 /* ── North America's plans since the pricing switch of 2026-12-17 (founder) ────────────────────
-   Starter $49 / $69 CAD, Growth $149 / $199, Pro $349 / $469; yearly on Growth and Pro only.
-   Pools 2,000 / 4,500 / 12,000 (NA_POOLS in leadq-app/api/_lib/limits.ts), seats 1 / 3 / 10,
-   channels 2 / all / all. Both North American markets carry the same plan contents. */
-for (const [mk, src, tiers, yearly] of [
-  ["US", us, "tiers: { starter: 49,  growth: 149, pro: 349 }", "yearly: { growth: 1490, pro: 3490 }"],
-  ["CA", ca, "tiers: { starter: 69,  growth: 199, pro: 469 }", "yearly: { growth: 1990, pro: 4690 }"],
+   Starter $49 / $69 CAD, Growth $149 / $199, Pro $259 / $349 (Pro was $349 / $469 until later
+   the same day); yearly on Growth and Pro only, at ten months. Pools 2,000 / 4,000 / 8,000
+   (NA_POOLS in leadq-app/api/_lib/limits.ts), seats 1 / 3 / 10, channels 2 / all / all. Both
+   North American markets carry the same plan contents. */
+for (const [mk, src, tiers, yearly, ws] of [
+  ["US", us, "tiers: { starter: 49,  growth: 149, pro: 259 }", "yearly: { growth: 1490, pro: 2590 }", "workspace: 199 }"],
+  ["CA", ca, "tiers: { starter: 69,  growth: 199, pro: 349 }", "yearly: { growth: 1990, pro: 3490 }", "workspace: 269 }"],
 ]) {
   ok(`${mk}: the new monthly prices`, src.includes(tiers))
   ok(`${mk}: yearly on Growth and Pro only, at the new Pro price`, src.includes(yearly))
-  ok(`${mk}: the pools are a tenth of the old ones`, src.includes("credits: { starter: 2000, growth: 4500, pro: 12000 }"))
+  ok(`${mk}: two months free is ten months of the monthly price`, (() => { const mo = src.match(/tiers: \{ starter: \d+,\s+growth: (\d+), pro: (\d+) \}/), yr = src.match(/yearly: \{ growth: (\d+), pro: (\d+) \}/); return mo && yr && +yr[1] === 10 * mo[1] && +yr[2] === 10 * mo[2] })())
+  ok(`${mk}: the extra business or location at its new price`, src.includes(ws))
+  ok(`${mk}: the pools are 2,000 / 4,000 / 8,000`, src.includes("credits: { starter: 2000, growth: 4000, pro: 8000 }"))
   ok(`${mk}: seats 1 / 3 / 10`, src.includes("seats:   { starter: 1, growth: 3, pro: 10 }"))
   ok(`${mk}: Starter 2 channels, Growth and Pro all`, src.includes('channels:{ starter: "2", growth: "All", pro: "All" }'))
-  // 4,500 / 8 credits a conversation (and a standard voice minute) is 562, said as "around 560".
-  ok(`${mk}: the credits note is sized on the new pool and rates`, /Growth's 4,500 credits is around 560 AI conversations or 560 minutes of calls/.test(src))
+  // 4,000 / 8 credits a conversation (and a standard voice minute) is 500.
+  ok(`${mk}: the credits note is sized on the new pool and rates`, /Growth's 4,000 credits is around 500 AI conversations or 500 minutes of calls/.test(src))
 }
 ok("the rates are the app's lq_credit_rate()", js.includes('const CREDIT_RATES = { conv: 8, smsOut: 2, smsIn: 0, wa: "included", voiceMin: 8, voiceMinPremium: 10, email: 0 };'))
 ok("the packs keep their prices at a tenth of the credits", js.includes("const PACK_CREDITS = { small: 1000, standard: 2500, large: 6000, bulk: 15000 };"))
@@ -153,13 +151,13 @@ const limitsTs = appFile("api/_lib/limits.ts"), pricesTs = appFile("api/_lib/pri
 if (limitsTs && pricesTs && ratesSql) {
   const pools = (name) => { const m = limitsTs.match(new RegExp(`const ${name}[^=]*= \\{ starter: (\\d+), growth: (\\d+), pro: (\\d+) \\}`)); return m ? m.slice(1).map(Number) : null }
   const naPools = pools("NA_POOLS"), aePools = pools("AE_POOLS")
-  ok("app: NA_POOLS is what the site promises", JSON.stringify(naPools) === "[2000,4500,12000]", JSON.stringify(naPools))
-  ok("app: AE_POOLS is what the site promises", JSON.stringify(aePools) === "[1500,4500,4500]", JSON.stringify(aePools))
+  ok("app: NA_POOLS is what the site promises", JSON.stringify(naPools) === "[2000,4000,8000]", JSON.stringify(naPools))
+  ok("app: AE_POOLS is what the site promises", JSON.stringify(aePools) === "[2000,4000,8000]", JSON.stringify(aePools))
   const na = limitsTs.slice(limitsTs.indexOf("const NA:"), limitsTs.indexOf("}", limitsTs.indexOf("pro:", limitsTs.indexOf("const NA:"))) + 1)
   ok("app: NA seats 1 / 3 / 10 and channels 2 / all / all",
     /starter: \{ seats: 1, channels: 2 \}/.test(na) && /growth: \{ seats: 3, channels: UNLIMITED \}/.test(na) && /pro: \{ seats: 10, channels: UNLIMITED \}/.test(na), na.replace(/\s+/g, " "))
   const annual = pricesTs.match(/growth: \{ usd: (\d+), cad: (\d+) \},\s*pro: \{ usd: (\d+), cad: (\d+) \}/)
-  ok("app: ANNUAL_PRICES is the site's yearly", annual && annual.slice(1).map(Number).join() === "149000,199000,349000,469000", annual && annual.slice(1).join())
+  ok("app: ANNUAL_PRICES is the site's yearly", annual && annual.slice(1).map(Number).join() === "149000,199000,259000,349000", annual && annual.slice(1).join())
   const rate = (u) => { const m = ratesSql.match(new RegExp(`when '${u}'\\s+then (\\d+)`)); return m ? +m[1] : null }
   const rates = { conv: rate("ai_conv"), smsOut: rate("sms_out"), smsIn: rate("sms_in"), voiceMin: rate("voice_min"), voiceMinPremium: rate("voice_min_prem"), email: rate("email") }
   ok("app: lq_credit_rate() is the site's CREDIT_RATES", JSON.stringify(rates) === JSON.stringify({ conv: 8, smsOut: 2, smsIn: 0, voiceMin: 8, voiceMinPremium: 10, email: 0 }), JSON.stringify(rates))
@@ -168,10 +166,12 @@ if (limitsTs && pricesTs && ratesSql) {
 // ── the pricing page says what each plan now includes ───────────────────────
 const pricing = read("pricing.html")
 ok("Growth is recommended, not 'most popular' (there are no customers yet)", pricing.includes('<span class="flag">Recommended</span>') && !/most popular/i.test(pricing))
-ok("Starter: 2 messaging channels and a number for texting, no voice",
-  pricing.includes("<li data-na-only>2 messaging channels</li><li data-na-only>1 phone number for texting</li>") && !/no voice/i.test(pricing))
+ok("Starter: 1 seat and 2 messaging channels everywhere, a number for texting in North America, no voice",
+  pricing.includes("<li>1 seat</li><li>2 messaging channels</li><li data-na-only>1 phone number for texting</li>") && !/no voice/i.test(pricing))
 ok("Growth: every channel and the standard-voice receptionist",
-  pricing.includes("<li>All 7 channels, phone line included</li><li class=\"voice\" data-needs-voice>AI voice receptionist, standard voices</li>"))
+  pricing.includes("<li data-na-only>All 7 channels, phone line included</li><li data-wa-only hidden>Every channel: WhatsApp, web chat, email, Instagram and Messenger</li><li class=\"voice\" data-needs-voice>AI voice receptionist, standard voices</li>"))
+ok("the pricing page's defaults are the new US figures",
+  pricing.includes('<span data-price="pro">$259</span>') && pricing.includes('data-cell="growth.credits">4,000<') && pricing.includes('data-cell="pro.credits">8,000<') && pricing.includes('<td data-addon="workspace">$199 USD/mo</td>'))
 for (const line of ["Premium, more natural voices", "Live call transfer to a person", "AI summary of every customer",
                     "Manage your assistant from Claude", "Free US texting registration ($99 value)", "Priority support"])
   ok(`Pro: ${line}`, pricing.includes(`>${line}</li>`))

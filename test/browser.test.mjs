@@ -494,14 +494,19 @@ const uaePlans = await evalJs(`
     feats: [...c.querySelectorAll('li')].filter(vis).map((l) => l.textContent.trim()).join(' | ') }));
   const orbit = [...document.querySelectorAll('.orbit')].filter(vis);
   return { cards, chips: orbit.length ? [...orbit[0].querySelectorAll('.chan')].map((c) => c.textContent.trim()) : [] };`)
-ok('UAE shows two plans', uaePlans.cards.length === 2, uaePlans.cards.map((c) => c.name).join(','))
-ok('Starter is AED 549', /549 AED/.test(uaePlans.cards[0]?.price || ''), uaePlans.cards[0]?.price)
-ok('Pro is AED 999', /999 AED/.test(uaePlans.cards[1]?.price || ''), uaePlans.cards[1]?.price)
-ok('Starter grants 1,500 credits, matching the app', /\b1,500 credits/.test(uaePlans.cards[0]?.feats || ''))
-ok('Starter carries 3 seats, matching the app', /3 seats/.test(uaePlans.cards[0]?.feats || ''))
-ok('Pro grants 4,500 credits, matching the app', /\b4,500 credits/.test(uaePlans.cards[1]?.feats || ''))
-ok('and Pro names only the channels that exist there',
-  /WhatsApp, web chat, email, Instagram and Messenger/.test(uaePlans.cards[1]?.feats || ''), uaePlans.cards[1]?.feats)
+/* Since 2026-12-17 (founder) the UAE sells the same three plans as North America, in AED and on
+   the same pools: Starter AED 179, Growth AED 549, Pro AED 949. */
+ok('UAE shows three plans', uaePlans.cards.map((c) => c.name).join() === 'Starter,Growth,Pro', uaePlans.cards.map((c) => c.name).join(','))
+ok('Starter is AED 179', /179 AED/.test(uaePlans.cards[0]?.price || ''), uaePlans.cards[0]?.price)
+ok('Growth is AED 549', /549 AED/.test(uaePlans.cards[1]?.price || ''), uaePlans.cards[1]?.price)
+ok('Pro is AED 949', /949 AED/.test(uaePlans.cards[2]?.price || ''), uaePlans.cards[2]?.price)
+ok('Starter grants 2,000 credits, 1 seat and 2 messaging channels',
+  /\b2,000 credits/.test(uaePlans.cards[0]?.feats || '') && /\b1 seat\b/.test(uaePlans.cards[0]?.feats || '') && /2 messaging channels/.test(uaePlans.cards[0]?.feats || ''), uaePlans.cards[0]?.feats)
+ok('Growth grants 4,000 credits and 3 seats', /\b4,000 credits/.test(uaePlans.cards[1]?.feats || '') && /3 seats/.test(uaePlans.cards[1]?.feats || ''), uaePlans.cards[1]?.feats)
+ok('Pro grants 8,000 credits and 10 seats', /\b8,000 credits/.test(uaePlans.cards[2]?.feats || '') && /10 seats/.test(uaePlans.cards[2]?.feats || ''), uaePlans.cards[2]?.feats)
+ok('and Growth names only the channels that exist there',
+  /WhatsApp, web chat, email, Instagram and Messenger/.test(uaePlans.cards[1]?.feats || '') && !/phone line/i.test(uaePlans.cards[1]?.feats || ''), uaePlans.cards[1]?.feats)
+ok('no UAE card offers a phone number', !uaePlans.cards.some((c) => /phone number/i.test(c.feats)), uaePlans.cards.map((c) => c.feats).join(' || '))
 
 // North America must be untouched by all of the above.
 await cdp.send('Page.navigate', { url: pageUrl('pricing.html') + '?market=US' })
@@ -523,8 +528,8 @@ const usPlans = await evalJs(`
            nav: [...document.querySelectorAll('.nav-links a')].filter(vis).map((a) => a.textContent.trim()) };`)
 ok('the US still shows three plans', usPlans.n === 3, String(usPlans.n))
 /* The pricing switch of 2026-12-17: what a US visitor actually sees on the cards and in the table. */
-ok('US prices are $49, $149 and $349 a month', usPlans.prices.join() === '$49,$149,$349', usPlans.prices.join())
-ok('US pools are 2,000, 4,500 and 12,000 credits', usPlans.credits.join() === '2,000,4,500,12,000', usPlans.credits.join())
+ok('US prices are $49, $149 and $259 a month', usPlans.prices.join() === '$49,$149,$259', usPlans.prices.join())
+ok('US pools are 2,000, 4,000 and 8,000 credits', usPlans.credits.join() === '2,000,4,000,8,000', usPlans.credits.join())
 ok('Growth carries the receptionist on standard voices', /AI voice receptionist, standard voices/.test(usPlans.growth), usPlans.growth)
 ok('Pro adds premium voices and live call transfer', /Premium, more natural voices/.test(usPlans.pro) && /Live call transfer/.test(usPlans.pro), usPlans.pro)
 ok('the channels row reads 2 / All / All', usPlans.chan.join() === '2,All,All', usPlans.chan.join())
@@ -618,7 +623,7 @@ ok('no connection at all is a failure too', !e3.done && e3.err && !e3.disabled)
 
 /* Another business on its own Pro plan, in the add-ons menu at each market's own price. The app
    charges EXTRA_WS_PRICES (leadq-app api/_lib/prices.ts); its test checks site.js against that. */
-for (const [mk, want] of [['US', '$299 USD/mo'], ['CA', '$379 CAD/mo'], ['UAE', '749 AED/mo']]) {
+for (const [mk, want] of [['US', '$199 USD/mo'], ['CA', '$269 CAD/mo'], ['UAE', '729 AED/mo']]) {
   await cdp.send('Page.navigate', { url: pageUrl('pricing.html') + '?market=' + mk })
   for (let i = 0; i < 80; i++) { if (await evalJs('return document.readyState === "complete"')) break; await sleep(100) }
   await sleep(400)
