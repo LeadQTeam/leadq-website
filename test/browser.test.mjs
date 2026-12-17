@@ -497,9 +497,9 @@ const uaePlans = await evalJs(`
 ok('UAE shows two plans', uaePlans.cards.length === 2, uaePlans.cards.map((c) => c.name).join(','))
 ok('Starter is AED 549', /549 AED/.test(uaePlans.cards[0]?.price || ''), uaePlans.cards[0]?.price)
 ok('Pro is AED 999', /999 AED/.test(uaePlans.cards[1]?.price || ''), uaePlans.cards[1]?.price)
-ok('Starter grants 15,000 credits, matching the app', /15,000 credits/.test(uaePlans.cards[0]?.feats || ''))
+ok('Starter grants 1,500 credits, matching the app', /\b1,500 credits/.test(uaePlans.cards[0]?.feats || ''))
 ok('Starter carries 3 seats, matching the app', /3 seats/.test(uaePlans.cards[0]?.feats || ''))
-ok('Pro grants 45,000 credits, matching the app', /45,000 credits/.test(uaePlans.cards[1]?.feats || ''))
+ok('Pro grants 4,500 credits, matching the app', /\b4,500 credits/.test(uaePlans.cards[1]?.feats || ''))
 ok('and Pro names only the channels that exist there',
   /WhatsApp, web chat, email, Instagram and Messenger/.test(uaePlans.cards[1]?.feats || ''), uaePlans.cards[1]?.feats)
 
@@ -507,12 +507,28 @@ ok('and Pro names only the channels that exist there',
 await cdp.send('Page.navigate', { url: pageUrl('pricing.html') + '?market=US' })
 for (let i = 0; i < 80; i++) { if (await evalJs('return document.readyState === "complete"')) break; await sleep(100) }
 await sleep(500)
+// The page opens on Yearly; the monthly prices are the ones checked below.
+await evalJs(`document.querySelector('[data-cycle="monthly"]').click(); return 1`)
+await sleep(600)
 const usPlans = await evalJs(`
   const vis = (el) => { let q = el; while (q) { if (q.hidden || getComputedStyle(q).display === 'none') return false; q = q.parentElement } return true };
   return { n: [...document.querySelectorAll('.plan')].filter(vis).length,
            voice: [...document.querySelectorAll('li')].filter(vis).some((l) => /AI voice receptionist/.test(l.textContent)),
+           prices: [...document.querySelectorAll('.plan')].filter(vis).map((c) => c.querySelector('[data-price]').textContent.trim()),
+           credits: [...document.querySelectorAll('.plan')].filter(vis).map((c) => c.querySelector('[data-cell$=".credits"]').textContent.trim()),
+           growth: [...document.querySelectorAll('.plan[data-plan="growth"] li')].filter(vis).map((l) => l.textContent.trim()).join(' | '),
+           pro: [...document.querySelectorAll('.plan[data-plan="pro"] li')].filter(vis).map((l) => l.textContent.trim()).join(' | '),
+           chan: (() => { const tr = [...document.querySelectorAll('.cmp tr')].find((r) => r.querySelector('th') && r.querySelector('th').textContent.trim() === 'Channels'); return tr ? [...tr.querySelectorAll('td')].map((d) => d.textContent.trim()) : [] })(),
+           flag: (document.querySelector('.plan .flag') || {}).textContent || '',
            nav: [...document.querySelectorAll('.nav-links a')].filter(vis).map((a) => a.textContent.trim()) };`)
 ok('the US still shows three plans', usPlans.n === 3, String(usPlans.n))
+/* The pricing switch of 2026-12-17: what a US visitor actually sees on the cards and in the table. */
+ok('US prices are $49, $149 and $349 a month', usPlans.prices.join() === '$49,$149,$349', usPlans.prices.join())
+ok('US pools are 2,000, 4,500 and 12,000 credits', usPlans.credits.join() === '2,000,4,500,12,000', usPlans.credits.join())
+ok('Growth carries the receptionist on standard voices', /AI voice receptionist, standard voices/.test(usPlans.growth), usPlans.growth)
+ok('Pro adds premium voices and live call transfer', /Premium, more natural voices/.test(usPlans.pro) && /Live call transfer/.test(usPlans.pro), usPlans.pro)
+ok('the channels row reads 2 / All / All', usPlans.chan.join() === '2,All,All', usPlans.chan.join())
+ok('Growth is flagged Recommended', usPlans.flag === 'Recommended', usPlans.flag)
 ok('the US still sells the AI voice receptionist', usPlans.voice)
 ok('and still has the Voice AI link', usPlans.nav.includes('Voice AI'), usPlans.nav.join(' | '))
 
