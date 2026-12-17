@@ -6,13 +6,18 @@
 /* North America's pools. NOT the same in every market any more: the UAE has its own, below.
    A UAE workspace cannot spend on voice or SMS, which are 71% of every credit LeadQ has ever
    metered, so the same pool would last a UAE customer about three and a half times longer.
-   Mirrors AE_POOLS in leadq-app/api/_lib/limits.ts, which is what actually grants them. */
-const CREDITS = { starter: 20000, growth: 45000, pro: 120000 };
-// approximate, shown with ~. Mirrors the app's own rates (supabase/credits-aggregator.sql):
-// a thread is metered once per customer per UTC day, texts are billed both ways, voice is
-// a flat rate for every voice, and the WhatsApp reply is the conversation (Meta bills the WABA).
-const CREDIT_RATES = { conv: 80, smsOut: 17, smsIn: 8, wa: "included", voiceMin: 220, email: 1 };
-const PACK_CREDITS = { small: 10000, standard: 25000, large: 60000, bulk: 150000 };
+   Mirrors NA_POOLS in leadq-app/api/_lib/limits.ts, which is what actually grants them.
+   Since the pricing switch of 2026-12-17 a credit is about 1 cent ("cut a digit"): every pool,
+   pack and rate is a tenth of what it was, so a month buys the same work. */
+const CREDITS = { starter: 2000, growth: 4500, pro: 12000 };
+// Mirrors the app's own rates, lq_credit_rate() in leadq-app/supabase/credit-rates.sql, which is
+// the one place a rate is set. A thread is metered once per customer per UTC day (shown with ~,
+// since a long thread can run into a second day), only texts you SEND cost anything, email is
+// free, voice is 8 a minute on a standard voice and 10 on a premium one (Pro), and the WhatsApp
+// reply is the conversation (Meta bills the WABA).
+const CREDIT_RATES = { conv: 8, smsOut: 2, smsIn: 0, wa: "included", voiceMin: 8, voiceMinPremium: 10, email: 0 };
+// Same prices as before, a tenth of the credits. The credits each pack grants live in the app.
+const PACK_CREDITS = { small: 1000, standard: 2500, large: 6000, bulk: 15000 };
 
 /* naOnly: the app provisions phone numbers, SMS and voice in the US and Canada only
    (leadq-app/index.html, naMarket/smsOffered/voiceOffered), so everything that needs a
@@ -32,6 +37,13 @@ const PACK_CREDITS = { small: 10000, standard: 25000, large: 60000, bulk: 150000
    What leadq-app charges is EXTRA_WS_PRICES in api/_lib/prices.ts, and the app's
    test/extra-workspace.test.mjs fails if this disagrees.
 
+   channels: what the comparison table prints. North America since 2026-12-17 (founder): Starter
+   2 messaging channels with a number for texting, Growth and Pro all 7 (the six messaging
+   channels and the phone line), as NA in leadq-app/api/_lib/limits.ts grants.
+
+   tiers / yearly: North America moved on 2026-12-17 to Starter $49 / $69 CAD, Growth $149 / $199,
+   Pro $349 / $469, and yearly Pro $3,490 / $4,690 (leadq-app api/_lib/prices.ts). AED unchanged.
+
    yearly / addonsYearly: what a YEAR costs (founder, 2026-11-30). Growth and Pro only, two months
    free; Starter and the UAE have none, and a market without `yearly` gets no Monthly / Yearly
    switch. Extras on a yearly plan are billed yearly at twelve months; the extra business stays
@@ -39,23 +51,23 @@ const PACK_CREDITS = { small: 10000, standard: 25000, large: 60000, bulk: 150000
 const MARKETS = {
   US:  { label: "United States", cur: "$",   code: "USD", pos: "pre",  per: "/mo", hasSMS: true,  hasVoice: true,  waFirst: false, naOnly: true,
          plans: ["starter","growth","pro"],
-         credits: { starter: 20000, growth: 45000, pro: 120000 },
+         credits: { starter: 2000, growth: 4500, pro: 12000 },
          seats:   { starter: 1, growth: 3, pro: 10 },
-         channels:{ starter: "1", growth: "3", pro: "All" },
-         creditsNote: "So Growth's 45,000 credits is around 550 AI conversations, or any mix of texts, calls and email. WhatsApp's own conversation fees are billed by Meta, on your WhatsApp Business account.",
-         tiers: { starter: 59,  growth: 149, pro: 399 },
-         yearly: { growth: 1490, pro: 3990 },
+         channels:{ starter: "2", growth: "All", pro: "All" },
+         creditsNote: "So Growth's 4,500 credits is around 560 AI conversations or 560 minutes of calls, or any mix of texts, calls and email. WhatsApp's own conversation fees are billed by Meta, on your WhatsApp Business account.",
+         tiers: { starter: 49,  growth: 149, pro: 349 },
+         yearly: { growth: 1490, pro: 3490 },
          addons: { number: 8,    seat: 15, a2p: 99, workspace: 299 },
          addonsYearly: { number: 96, seat: 180 },
          packs: { small: 25, standard: 55, large: 120, bulk: 270 } },
   CA:  { label: "Canada",        cur: "$",   code: "CAD", pos: "pre",  per: "/mo", hasSMS: true,  hasVoice: true,  waFirst: false, naOnly: true,
          plans: ["starter","growth","pro"],
-         credits: { starter: 20000, growth: 45000, pro: 120000 },
+         credits: { starter: 2000, growth: 4500, pro: 12000 },
          seats:   { starter: 1, growth: 3, pro: 10 },
-         channels:{ starter: "1", growth: "3", pro: "All" },
-         creditsNote: "So Growth's 45,000 credits is around 550 AI conversations, or any mix of texts, calls and email. WhatsApp's own conversation fees are billed by Meta, on your WhatsApp Business account.",
-         tiers: { starter: 79,  growth: 199, pro: 499 },
-         yearly: { growth: 1990, pro: 4990 },
+         channels:{ starter: "2", growth: "All", pro: "All" },
+         creditsNote: "So Growth's 4,500 credits is around 560 AI conversations or 560 minutes of calls, or any mix of texts, calls and email. WhatsApp's own conversation fees are billed by Meta, on your WhatsApp Business account.",
+         tiers: { starter: 69,  growth: 199, pro: 469 },
+         yearly: { growth: 1990, pro: 4690 },
          addons: { number: 10,   seat: 19, a2p: null, workspace: 379 },
          addonsYearly: { number: 120, seat: 228 },
          packs: { small: 35, standard: 75, large: 165, bulk: 369 } },
@@ -63,14 +75,16 @@ const MARKETS = {
      texting, so outside North America it has nothing left to sell and the app already hides it.
      Starter is Growth repriced -- Growth features, Growth seat count, WhatsApp as the one
      channel -- which is why its seat count is 3 and not North America's 1.
-     Pools are smaller because voice and SMS cannot be spent here; 15,000 is about 140
-     conversations at an observed 106 credits each, and 45,000 about 425. */
+     Pools are smaller because voice and SMS cannot be spent here; 1,500 is about 140
+     conversations at an observed 10.6 credits each, and 4,500 about 425. (15,000 / 45,000 at 106
+     before every credit figure was divided by ten on 2026-12-17; same prices, same work.)
+     Mirrors AE_POOLS in leadq-app/api/_lib/limits.ts. */
   UAE: { label: "UAE",           cur: "AED", code: "",    pos: "post", per: "/mo", hasSMS: false, hasVoice: false, waFirst: true,  naOnly: false,
          plans: ["starter","pro"],
-         credits: { starter: 15000, growth: 45000, pro: 45000 },
+         credits: { starter: 1500, growth: 4500, pro: 4500 },
          seats:   { starter: 3, growth: 3, pro: 10 },
          channels:{ starter: "1", growth: "3", pro: "All" },
-         creditsNote: "So Starter's 15,000 credits is around 140 AI conversations a month, and Pro's 45,000 is around 425. WhatsApp's own conversation fees are billed by Meta, on your WhatsApp Business account.",
+         creditsNote: "So Starter's 1,500 credits is around 140 AI conversations a month, and Pro's 4,500 is around 425. WhatsApp's own conversation fees are billed by Meta, on your WhatsApp Business account.",
          tiers: { starter: 549, growth: 549, pro: 999 },   // growth is not sold here
          addons: { number: null, seat: 55, a2p: null, workspace: 749 },
          packs: { small: 95, standard: 205, large: 445, bulk: 995 } },
@@ -240,9 +254,12 @@ function applyMarket(animate) {
      a two-plan market it is the entry tier. sold[0] read "Starter" on the US page, which is a
      tier Pro does not build on. */
   $$("[data-plus]").forEach((el) => { el.textContent = `Everything in ${label(sold[sold.length - 2])}, plus:`; });
-  // A two-plan market has no "most popular" to point at: the entry tier is not an upsell.
+  // A two-plan market has no plan to recommend over the other: the entry tier is not an upsell.
   $$(".plan .flag").forEach((el) => { el.hidden = sold.length < 3; });
-  $$("[data-pro-channels]").forEach((el) => { el.textContent = m.hasSMS ? "All channels" : "WhatsApp, web chat, email, Instagram and Messenger"; });
+  /* "All" in North America, where Growth has every channel too, so it is only the comparison
+     table's Pro cell (the card's line is WhatsApp-market only). Where there is no SMS, it names
+     the channels that exist, on the card and in the table. */
+  $$("[data-pro-channels]").forEach((el) => { el.textContent = m.hasSMS ? "All" : "WhatsApp, web chat, email, Instagram and Messenger"; });
   $$("[data-credits-note]").forEach((el) => { el.textContent = m.creditsNote; });
   $$("[data-growth-channels]").forEach((el) => {
     el.textContent = m.hasSMS ? "WhatsApp, SMS and web chat" : "WhatsApp and web chat";
