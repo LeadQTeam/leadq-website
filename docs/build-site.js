@@ -302,23 +302,23 @@ const plans = `<div class="plans">
         <h3 data-plan-name="starter">Starter</h3><p class="for">Solo, or just trying it out</p>
         <div class="amt"><span data-price="starter">$49</span><small> <span data-code>USD</span> /mo</small></div>
         <p class="billed" data-billed="starter" hidden></p>
-        <ul><li><span data-cell="starter.credits">2,000</span> credits a month</li><li data-na-only>1 seat</li><li data-na-only>2 messaging channels</li><li data-na-only>1 phone number for texting</li><li data-wa-only hidden>3 seats</li><li data-wa-only hidden>1 channel</li><li>Booking, calendar and reminders</li><li>Calendar sync with Google and Outlook</li><li>Follow-ups, custom fields, profiles</li><li>Assistant, FAQ and lead capture</li></ul>
+        <ul><li><span data-cell="starter.credits">2,000</span> credits a month</li><li>1 seat</li><li>2 messaging channels</li><li data-na-only>1 phone number for texting</li><li>Booking, calendar and reminders</li><li>Calendar sync with Google and Outlook</li><li>Follow-ups, custom fields, profiles</li><li>Assistant, FAQ and lead capture</li></ul>
         <a class="btn btn-ghost btn-block" href="${SIGNUP}&plan=starter">Choose Starter</a>
       </div>
       <div class="plan hot" data-plan="growth">
         <span class="flag">Recommended</span>
-        <h3 data-plan-name="growth">Growth</h3><p class="for">A growing business, with a voice receptionist</p>
+        <h3 data-plan-name="growth">Growth</h3><p class="for">${mkt("A growing business, with a voice receptionist", "A growing business, on every channel")}</p>
         <div class="amt"><span data-price="growth">$149</span><small> <span data-code>USD</span> /mo</small></div>
         <p class="billed" data-billed="growth" hidden></p>
-        <ul><li><span data-cell="growth.credits">4,500</span> credits a month</li><li><span data-cell="growth.seats">3</span> seats</li><li data-na-only>1 phone number</li><li>All 7 channels, phone line included</li><li class="voice" data-needs-voice>AI voice receptionist, standard voices</li><li>Booking, calendar and reminders</li><li>Follow-ups, custom fields, profiles</li><li>Calendar sync with Google and Outlook</li></ul>
+        <ul><li><span data-cell="growth.credits">4,000</span> credits a month</li><li><span data-cell="growth.seats">3</span> seats</li><li data-na-only>1 phone number</li><li data-na-only>All 7 channels, phone line included</li><li data-wa-only hidden>Every channel: WhatsApp, web chat, email, Instagram and Messenger</li><li class="voice" data-needs-voice>AI voice receptionist, standard voices</li><li>Booking, calendar and reminders</li><li>Follow-ups, custom fields, profiles</li><li>Calendar sync with Google and Outlook</li></ul>
         <a class="btn btn-primary btn-block" href="${SIGNUP}&plan=growth">Start with Growth</a>
       </div>
       <div class="plan" data-plan="pro">
-        <h3 data-plan-name="pro">Pro</h3><p class="for">${mkt("Premium voices, live transfer, high volume, insights &amp; reporting", "High volume, every channel, insights &amp; reporting")}</p>
-        <div class="amt"><span data-price="pro">$349</span><small> <span data-code>USD</span> /mo</small></div>
+        <h3 data-plan-name="pro">Pro</h3><p class="for">${mkt("Premium voices, live transfer, high volume, insights &amp; reporting", "A bigger team, high volume, insights &amp; reporting")}</p>
+        <div class="amt"><span data-price="pro">$259</span><small> <span data-code>USD</span> /mo</small></div>
         <p class="billed" data-billed="pro" hidden></p>
         <p class="plus" data-plus>Everything in Growth, plus:</p>
-        <ul><li><span data-cell="pro.credits">12,000</span> credits a month</li><li><span data-cell="pro.seats">10</span> seats</li><li data-na-only>2 phone numbers</li><li class="voice" data-needs-voice>Premium, more natural voices</li><li class="voice" data-needs-voice>Live call transfer to a person</li><li data-wa-only hidden data-pro-channels>All channels</li><li>AI summary of every customer</li><li>Insights and reporting</li><li>Manage your assistant from Claude</li><li data-needs-a2p>Free US texting registration ($99 value)</li><li>Priority support</li></ul>
+        <ul><li><span data-cell="pro.credits">8,000</span> credits a month</li><li><span data-cell="pro.seats">10</span> seats</li><li data-na-only>2 phone numbers</li><li class="voice" data-needs-voice>Premium, more natural voices</li><li class="voice" data-needs-voice>Live call transfer to a person</li><li>AI summary of every customer</li><li>Insights and reporting</li><li>Manage your assistant from Claude</li><li data-needs-a2p>Free US texting registration ($99 value)</li><li>Priority support</li></ul>
         <a class="btn btn-ghost btn-block" href="${SIGNUP}&plan=pro">Choose Pro</a>
       </div>
     </div>
@@ -811,10 +811,10 @@ page({
         <caption>Compare plans</caption>
         <thead><tr><th scope="col"><span class="sr-only">Feature</span></th><th scope="col" data-plan="starter">Starter</th><th scope="col" data-plan="growth" class="hot" data-plan-name="growth">Growth</th><th scope="col">Pro</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Credits a month</th><td class="mono" data-cell="starter.credits">2,000</td><td data-plan="growth" class="hot mono" data-cell="growth.credits">4,500</td><td class="mono" data-cell="pro.credits">12,000</td></tr>
+          <tr><th scope="row">Credits a month</th><td class="mono" data-cell="starter.credits">2,000</td><td data-plan="growth" class="hot mono" data-cell="growth.credits">4,000</td><td class="mono" data-cell="pro.credits">8,000</td></tr>
           <tr><th scope="row">Seats</th><td data-cell="starter.seats">1</td><td data-plan="growth" class="hot" data-cell="growth.seats">3</td><td data-cell="pro.seats">10</td></tr>
           <tr data-na-only><th scope="row">Phone numbers</th><td>1</td><td data-plan="growth" class="hot">1</td><td>2</td></tr>
-          <tr><th scope="row">Channels</th><td data-cell="starter.channels">2</td><td data-plan="growth" class="hot" data-cell="growth.channels">All</td><td data-pro-channels>All</td></tr>
+          <tr><th scope="row">Channels</th><td data-cell="starter.channels">2</td><td data-plan="growth" class="hot" data-cell="growth.channels">All</td><td data-cell="pro.channels">All</td></tr>
           <tr><th scope="row">Assistant, FAQ and lead capture</th><td>${yes}</td><td data-plan="growth" class="hot">${yes}</td><td>${yes}</td></tr>
           <tr><th scope="row">Booking, calendar and reminders</th><td>${yes}</td><td data-plan="growth" class="hot">${yes}</td><td>${yes}</td></tr>
           <tr><th scope="row">Follow-ups, custom fields, profiles</th><td>${yes}</td><td data-plan="growth" class="hot">${yes}</td><td>${yes}</td></tr>
@@ -848,7 +848,7 @@ page({
           <tr data-needs-voice><td>Voice minute<small>Premium voice, on Pro</small></td><td>10</td></tr>
           <tr><td>Email you send</td><td>Free</td></tr>
         </table>
-        <p class="foot" data-credits-note>So Growth's 4,500 credits is around 560 AI conversations or 560 minutes of calls, or any mix of texts, calls and email. WhatsApp's own conversation fees are billed by Meta, on your WhatsApp Business account.</p>
+        <p class="foot" data-credits-note>So Growth's 4,000 credits is around 500 AI conversations or 500 minutes of calls, or any mix of texts, calls and email. WhatsApp's own conversation fees are billed by Meta, on your WhatsApp Business account.</p>
       </div>
       <div class="tbox">
         <h2>Top up anytime. Top-ups never expire.</h2>
@@ -864,7 +864,7 @@ page({
         <table>
           <tr><td>Extra phone number<small data-addon-cycle="number">Monthly</small></td><td data-addon="number">$8 USD/mo</td></tr>
           <tr><td>Extra seat<small data-addon-cycle="seat">Monthly</small></td><td data-addon="seat">$15 USD/mo</td></tr>
-          <tr><td>Extra business or location<small>Each extra location, on Pro</small></td><td data-addon="workspace">$299 USD/mo</td></tr>
+          <tr><td>Extra business or location<small>Each extra location, on Pro</small></td><td data-addon="workspace">$199 USD/mo</td></tr>
           <tr><td>US texting registration (A2P)<small>One-time, US only. Free with Pro</small></td><td data-addon="a2p">$99 USD once</td></tr>
         </table>
       </div>
@@ -1063,7 +1063,7 @@ page({
       <div class="plan-pro">
         <h3>Growth</h3>
         <div class="amt"><span data-price="growth">$149</span><small> <span data-code>USD</span> /mo</small></div>
-        <p>AI Receptionist included. 4,500 credits a month, 3 seats and 1 phone number. Premium voices and live call transfer come with Pro. No contracts, cancel anytime.</p>
+        <p>AI Receptionist included. 4,000 credits a month, 3 seats and 1 phone number. Premium voices and live call transfer come with Pro. No contracts, cancel anytime.</p>
       </div>
     </div>
   </div>

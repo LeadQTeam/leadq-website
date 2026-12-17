@@ -3,13 +3,13 @@
    Each feature below only runs when its markup is on the page. */
 
 /* ===== pricing config ===== */
-/* North America's pools. NOT the same in every market any more: the UAE has its own, below.
-   A UAE workspace cannot spend on voice or SMS, which are 71% of every credit LeadQ has ever
-   metered, so the same pool would last a UAE customer about three and a half times longer.
-   Mirrors NA_POOLS in leadq-app/api/_lib/limits.ts, which is what actually grants them.
+/* The monthly pools. The same in every market again since 2026-12-17 (founder): 2,000 / 4,000 /
+   8,000 in North America and the UAE alike. Mirrors the pools in leadq-app/api/_lib/limits.ts,
+   which is what actually grants them.
    Since the pricing switch of 2026-12-17 a credit is about 1 cent ("cut a digit"): every pool,
-   pack and rate is a tenth of what it was, so a month buys the same work. */
-const CREDITS = { starter: 2000, growth: 4500, pro: 12000 };
+   pack and rate is a tenth of what it was, so a month buys the same work. Later the same day the
+   founder set Growth to 4,000 and Pro to 8,000, in every market. */
+const CREDITS = { starter: 2000, growth: 4000, pro: 8000 };
 // Mirrors the app's own rates, lq_credit_rate() in leadq-app/supabase/credit-rates.sql, which is
 // the one place a rate is set. A thread is metered once per customer per UTC day (shown with ~,
 // since a long thread can run into a second day), only texts you SEND cost anything, email is
@@ -42,51 +42,50 @@ const PACK_CREDITS = { small: 1000, standard: 2500, large: 6000, bulk: 15000 };
    channels and the phone line), as NA in leadq-app/api/_lib/limits.ts grants.
 
    tiers / yearly: North America moved on 2026-12-17 to Starter $49 / $69 CAD, Growth $149 / $199,
-   Pro $349 / $469, and yearly Pro $3,490 / $4,690 (leadq-app api/_lib/prices.ts). AED unchanged.
+   Pro $259 / $349, and yearly Pro $2,590 / $3,490 (leadq-app api/_lib/prices.ts). The UAE moved the
+   same day to three plans, Starter AED 179, Growth AED 549, Pro AED 949, monthly only.
 
    yearly / addonsYearly: what a YEAR costs (founder, 2026-11-30). Growth and Pro only, two months
-   free; Starter and the UAE have none, and a market without `yearly` gets no Monthly / Yearly
+   free (ten times the monthly price); Starter and the UAE have none, and a market without `yearly` gets no Monthly / Yearly
    switch. Extras on a yearly plan are billed yearly at twelve months; the extra business stays
    monthly. What leadq-app charges is ANNUAL_PRICES in api/_lib/prices.ts. */
 const MARKETS = {
   US:  { label: "United States", cur: "$",   code: "USD", pos: "pre",  per: "/mo", hasSMS: true,  hasVoice: true,  waFirst: false, naOnly: true,
          plans: ["starter","growth","pro"],
-         credits: { starter: 2000, growth: 4500, pro: 12000 },
+         credits: { starter: 2000, growth: 4000, pro: 8000 },
          seats:   { starter: 1, growth: 3, pro: 10 },
          channels:{ starter: "2", growth: "All", pro: "All" },
-         creditsNote: "So Growth's 4,500 credits is around 560 AI conversations or 560 minutes of calls, or any mix of texts, calls and email. WhatsApp's own conversation fees are billed by Meta, on your WhatsApp Business account.",
-         tiers: { starter: 49,  growth: 149, pro: 349 },
-         yearly: { growth: 1490, pro: 3490 },
-         addons: { number: 8,    seat: 15, a2p: 99, workspace: 299 },
+         creditsNote: "So Growth's 4,000 credits is around 500 AI conversations or 500 minutes of calls, or any mix of texts, calls and email. WhatsApp's own conversation fees are billed by Meta, on your WhatsApp Business account.",
+         tiers: { starter: 49,  growth: 149, pro: 259 },
+         yearly: { growth: 1490, pro: 2590 },
+         addons: { number: 8,    seat: 15, a2p: 99, workspace: 199 },
          addonsYearly: { number: 96, seat: 180 },
          packs: { small: 25, standard: 55, large: 120, bulk: 270 } },
   CA:  { label: "Canada",        cur: "$",   code: "CAD", pos: "pre",  per: "/mo", hasSMS: true,  hasVoice: true,  waFirst: false, naOnly: true,
          plans: ["starter","growth","pro"],
-         credits: { starter: 2000, growth: 4500, pro: 12000 },
+         credits: { starter: 2000, growth: 4000, pro: 8000 },
          seats:   { starter: 1, growth: 3, pro: 10 },
          channels:{ starter: "2", growth: "All", pro: "All" },
-         creditsNote: "So Growth's 4,500 credits is around 560 AI conversations or 560 minutes of calls, or any mix of texts, calls and email. WhatsApp's own conversation fees are billed by Meta, on your WhatsApp Business account.",
-         tiers: { starter: 69,  growth: 199, pro: 469 },
-         yearly: { growth: 1990, pro: 4690 },
-         addons: { number: 10,   seat: 19, a2p: null, workspace: 379 },
+         creditsNote: "So Growth's 4,000 credits is around 500 AI conversations or 500 minutes of calls, or any mix of texts, calls and email. WhatsApp's own conversation fees are billed by Meta, on your WhatsApp Business account.",
+         tiers: { starter: 69,  growth: 199, pro: 349 },
+         yearly: { growth: 1990, pro: 3490 },
+         addons: { number: 10,   seat: 19, a2p: null, workspace: 269 },
          addonsYearly: { number: 120, seat: 228 },
          packs: { small: 35, standard: 75, large: 165, bulk: 369 } },
-  /* UAE, revised 2026-09-23. Two tiers, not three: Growth exists to sell a phone number and
-     texting, so outside North America it has nothing left to sell and the app already hides it.
-     Starter is Growth repriced -- Growth features, Growth seat count, WhatsApp as the one
-     channel -- which is why its seat count is 3 and not North America's 1.
-     Pools are smaller because voice and SMS cannot be spent here; 1,500 is about 140
-     conversations at an observed 10.6 credits each, and 4,500 about 425. (15,000 / 45,000 at 106
-     before every credit figure was divided by ten on 2026-12-17; same prices, same work.)
-     Mirrors AE_POOLS in leadq-app/api/_lib/limits.ts. */
+  /* UAE, revised 2026-12-17 (founder): the same three plans as North America, priced in AED.
+     Starter 1 seat and 2 messaging channels, Growth 3 seats and every channel, Pro 10 seats,
+     every channel and the Pro extras; the same pools as North America. Still no SMS and no
+     voice: a UAE workspace is WhatsApp-first, and AI voice agents are not permitted on UAE
+     networks. (Until then the UAE sold two tiers, Starter AED 549 and Pro AED 999, on smaller
+     pools.) Mirrors AE_POOLS in leadq-app/api/_lib/limits.ts. */
   UAE: { label: "UAE",           cur: "AED", code: "",    pos: "post", per: "/mo", hasSMS: false, hasVoice: false, waFirst: true,  naOnly: false,
-         plans: ["starter","pro"],
-         credits: { starter: 1500, growth: 4500, pro: 4500 },
-         seats:   { starter: 3, growth: 3, pro: 10 },
-         channels:{ starter: "1", growth: "3", pro: "All" },
-         creditsNote: "So Starter's 1,500 credits is around 140 AI conversations a month, and Pro's 4,500 is around 425. WhatsApp's own conversation fees are billed by Meta, on your WhatsApp Business account.",
-         tiers: { starter: 549, growth: 549, pro: 999 },   // growth is not sold here
-         addons: { number: null, seat: 55, a2p: null, workspace: 749 },
+         plans: ["starter","growth","pro"],
+         credits: { starter: 2000, growth: 4000, pro: 8000 },
+         seats:   { starter: 1, growth: 3, pro: 10 },
+         channels:{ starter: "2", growth: "All", pro: "All" },
+         creditsNote: "So Growth's 4,000 credits is around 500 AI conversations a month. WhatsApp's own conversation fees are billed by Meta, on your WhatsApp Business account.",
+         tiers: { starter: 179, growth: 549, pro: 949 },
+         addons: { number: null, seat: 55, a2p: null, workspace: 729 },
          packs: { small: 95, standard: 205, large: 445, bulk: 995 } },
 };
 
@@ -218,8 +217,8 @@ function applyMarket(animate) {
      includes the nav link, so there is no route to voice.html at all from a UAE visit. */
   $$("[data-needs-voice]").forEach((el) => { el.hidden = !m.hasVoice; });
   $$("[data-na-only]").forEach((el) => { el.hidden = !m.naOnly; });
-  /* The inverse: lines that only make sense in a WhatsApp-first market, where Starter is
-     Growth repriced and carries the Growth features. Written into the page already hidden so
+  /* The inverse: lines that only make sense in a WhatsApp-first market, such as a channel list
+     with no SMS or phone line in it. Written into the page already hidden so
      the no-JS and first-paint view is North America, which is the majority. */
   $$("[data-wa-only]").forEach((el) => { el.hidden = !m.waFirst; });
   /* How many channels the tour's screenshot shows as connected. The SMS and Voice rows are
@@ -245,8 +244,9 @@ function applyMarket(animate) {
   const sold = m.plans || ["starter", "growth", "pro"];
   $$("[data-plan]").forEach((el) => { el.hidden = !sold.includes(el.dataset.plan); });
   $$(".plans").forEach((el) => { el.dataset.count = String(sold.length); });
-  /* What the entry tier is CALLED here. The UAE's entry tier is the growth plan wearing
-     Starter's name, so neither the card heading nor "Everything in X" can assume the key. */
+  /* What each tier is CALLED here. Every market uses the plan keys' own names today; planNames
+     is kept so a market can rename a tier without the card heading or "Everything in X"
+     assuming the key. */
   const names = m.planNames || {};
   const label = (k) => names[k] || (k.charAt(0).toUpperCase() + k.slice(1));
   $$("[data-plan-name]").forEach((el) => { el.textContent = label(el.dataset.planName); });
@@ -256,10 +256,6 @@ function applyMarket(animate) {
   $$("[data-plus]").forEach((el) => { el.textContent = `Everything in ${label(sold[sold.length - 2])}, plus:`; });
   // A two-plan market has no plan to recommend over the other: the entry tier is not an upsell.
   $$(".plan .flag").forEach((el) => { el.hidden = sold.length < 3; });
-  /* "All" in North America, where Growth has every channel too, so it is only the comparison
-     table's Pro cell (the card's line is WhatsApp-market only). Where there is no SMS, it names
-     the channels that exist, on the card and in the table. */
-  $$("[data-pro-channels]").forEach((el) => { el.textContent = m.hasSMS ? "All" : "WhatsApp, web chat, email, Instagram and Messenger"; });
   $$("[data-credits-note]").forEach((el) => { el.textContent = m.creditsNote; });
   $$("[data-growth-channels]").forEach((el) => {
     el.textContent = m.hasSMS ? "WhatsApp, SMS and web chat" : "WhatsApp and web chat";
