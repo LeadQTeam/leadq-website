@@ -192,6 +192,13 @@ main{display:block}
 .btn-sm{padding:8px 15px;font-size:13.5px}
 .btn-lg{padding:13px 24px;font-size:15px}
 .btn-block{width:100%}
+/* the free setup call: an equal choice beside "Try it Free", not a ghost link under it */
+.btn-call{background:#fff;color:#0a0f18;box-shadow:0 10px 26px -12px rgba(255,255,255,.45), inset 0 -1px 0 rgba(10,15,24,.12)}
+.btn-call svg{width:17px;height:17px;flex:none;margin-left:-3px}
+:root[data-theme="light"] .btn-call{background:#0a0f18;color:#fff;box-shadow:0 10px 26px -12px rgba(10,15,24,.6)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .btn-call{background:#0a0f18;color:#fff;box-shadow:0 10px 26px -12px rgba(10,15,24,.6)}}
+/* on a phone the two ways in sit one above the other at full width, the trial first */
+@media (max-width:560px){.ctas .btn-primary.btn-lg,.ctas .btn-call{flex:1 1 100%}}
 .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
 
 /* the eyebrow chips are gone from every page, so .pill has no users left */

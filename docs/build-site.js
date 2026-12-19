@@ -23,9 +23,16 @@ const SIGNUP = APP + "/?signup";
 /* data-chips is ours to say. The widget used to fall back to LeadQ's own demo chips for EVERY
    client, so a plumber's visitors were offered "Book a demo" (channel audit, 2026-10-05). It now
    shows none unless told, so LeadQ's pages name theirs here. */
-/* North America sells sign-up and the free trial, never a demo call; only the UAE distributor books demos. */
+/* Two equal ways in (Dec 19, 2026, until LeadQ has its first 10 users): the free trial, or a free
+   15-minute setup call where the team sets it up for them. The call is booked by Baxter in this
+   same web chat, on LeadQ's own calendar, so the button opens the chat and sends the chip below
+   (site.js, initSetupCall). Without the chat it falls back to an email. The UAE page still books
+   demos through its distributor and is untouched. */
+const SETUP_CHIP = "Book a free setup call";
+const SETUP_MAIL = "mailto:info@leadq.co?subject=Free%20setup%20call";
+const setupCall = (size = "lg") => `<a class="btn btn-call btn-${size}" href="${SETUP_MAIL}" data-setup-call>${I.calcheck}Book a free setup call</a>`;
 const widgetTag = (biz, chips) => `<script defer src="https://chat.leadqmail.co/w.js" data-leadq="${biz}" data-autoopen="4" data-theme="dark" data-chips="${chips}"></script>`;
-const WIDGET = widgetTag("8273801b-5b0c-48e0-8708-8fd1b3164c0e", "Start my free trial|What does it cost?|How does it work?");
+const WIDGET = widgetTag("8273801b-5b0c-48e0-8708-8fd1b3164c0e", "Start my free trial|" + SETUP_CHIP + "|What does it cost?|How does it work?");
 
 /* The LeadQ UAE workspace, whose web chat IS the demo booking on ae.html. A placeholder here is
    not a cosmetic defect, it is a page whose only call to action does nothing, so the build
@@ -197,7 +204,7 @@ function nav(current, { voice = false } = {}) {
       ${cta}
       <button class="nav-menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-sheet">${I.menu}</button>
     </div>
-    <div class="nav-sheet" id="nav-sheet" hidden>${links}<a href="about.html">About</a><a href="${APP}">Log in</a></div>
+    <div class="nav-sheet" id="nav-sheet" hidden>${links}<a href="about.html">About</a><a href="${SETUP_MAIL}" data-setup-call>Book a free setup call</a><a href="${APP}">Log in</a></div>
   </div>
 </header>`;
 }
@@ -646,10 +653,10 @@ page({
       <h1 class="h-hero">Stop <span class="ko">chasing.</span><br>Start <span class="hi">closing.</span></h1>
       <p class="lead">Every missed message is a job someone else books. LeadQ is the AI&nbsp;front&nbsp;desk that answers every channel in seconds${mkt(", your phone line too,", "")} and books the appointment.</p>
       <div class="ctas">
-        <a class="btn btn-primary btn-lg" href="${SIGNUP}">Try it Free</a>
+        <a class="btn btn-primary btn-lg" href="${SIGNUP}">Try it Free</a>${setupCall()}
         <a class="btn btn-ghost btn-lg btn-play" href="#how" data-video>${I.play}What is LeadQ?</a>
       </div>
-      <p class="fine">Set it up in minutes. No AI knowledge needed. 7-day&nbsp;free&nbsp;trial.</p>
+      <p class="fine">Set it up in minutes. No AI knowledge needed. 7-day&nbsp;free&nbsp;trial.<br>Rather not do it alone? Book a free 15-minute call and we'll set it up for you.</p>
     </div>
     <div class="pstage" role="img" aria-label="LeadQ inbox showing Baxter booking an appointment">
   <div class="glow" aria-hidden="true"></div>
@@ -766,7 +773,7 @@ ${deskNoDesk("Under a sink or mid-manicure, your front desk goes wherever you do
   <div class="wrap">
     <h2>Your next lead isn't going to wait.</h2>
     <p class="lead">Set up your front desk in minutes, from any browser.</p>
-    <div class="ctas"><a class="btn btn-primary btn-lg" href="${SIGNUP}">Try it Free</a></div>
+    <div class="ctas"><a class="btn btn-primary btn-lg" href="${SIGNUP}">Try it Free</a>${setupCall()}</div>
     <p class="fine">7-day free trial. No contracts, cancel anytime.</p>
   </div>
 </section>
@@ -877,7 +884,7 @@ page({
   <div class="wrap">
     <h2>One recovered lead covers the month.</h2>
     <p class="lead">Create your account, set up your assistant, and pick a plan inside the app.</p>
-    <div class="ctas"><a class="btn btn-primary btn-lg" href="${SIGNUP}">Try it Free</a></div>
+    <div class="ctas"><a class="btn btn-primary btn-lg" href="${SIGNUP}">Try it Free</a>${setupCall()}</div>
   </div>
 </section>`,
 });
@@ -1115,7 +1122,7 @@ page({
         <button type="button" data-industry="home" aria-pressed="false">Home services</button>
         <button type="button" data-industry="realestate" aria-pressed="false">Real estate</button>
       </div>
-      <div class="ctas"><a class="btn btn-primary btn-lg" href="${SIGNUP}">Try it Free</a><a class="btn btn-ghost btn-lg" href="pricing.html">See pricing</a></div>
+      <div class="ctas"><a class="btn btn-primary btn-lg" href="${SIGNUP}">Try it Free</a>${setupCall()}<a class="btn btn-ghost btn-lg" href="pricing.html">See pricing</a></div>
     </div>
     ${phone({
       label: "The Schedule tab in the LeadQ app, filled with this industry's bookings",
@@ -1172,7 +1179,7 @@ ${NA_MORE.map(([n, k, t]) => demoCard("na", naFilm(n), k, t)).join("\n")}
   <div class="wrap">
     <h2>See it with your own bookings.</h2>
     <p class="lead">Set it up in your browser in minutes. It learns your business, then gets to work.</p>
-    <div class="ctas"><a class="btn btn-primary btn-lg" href="${SIGNUP}">Try it Free</a><a class="btn btn-ghost btn-lg" href="pricing.html">See pricing</a></div>
+    <div class="ctas"><a class="btn btn-primary btn-lg" href="${SIGNUP}">Try it Free</a>${setupCall()}<a class="btn btn-ghost btn-lg" href="pricing.html">See pricing</a></div>
   </div>
 </section>
 
@@ -1311,7 +1318,7 @@ VERTICALS.forEach((v) => {
     <div>
       <h1 class="h-hero">${mkt(v.h1, v.h1Wa)}</h1>
       <p class="lead">${mkt(v.body, v.bodyWa)}</p>
-      <div class="ctas"><a class="btn btn-primary btn-lg" href="${SIGNUP}">Try it Free</a><a class="btn btn-ghost btn-lg" href="pricing.html">See pricing</a></div>
+      <div class="ctas"><a class="btn btn-primary btn-lg" href="${SIGNUP}">Try it Free</a>${setupCall()}<a class="btn btn-ghost btn-lg" href="pricing.html">See pricing</a></div>
     </div>
     ${phone({ label: `The LeadQ app Schedule, filled with ${v.crumb.toLowerCase()} bookings`, tab: "schedule", header: scheduleHeader, body: scheduleBody(v.rows) })}
   </div>
@@ -1355,7 +1362,7 @@ VERTICALS.forEach((v) => {
   <div class="wrap">
     <h2>${v.close}</h2>
     <p class="lead">${v.closeBody}</p>
-    <div class="ctas"><a class="btn btn-primary btn-lg" href="${SIGNUP}">Try it Free</a><a class="btn btn-ghost btn-lg" href="pricing.html">See pricing</a></div>
+    <div class="ctas"><a class="btn btn-primary btn-lg" href="${SIGNUP}">Try it Free</a>${setupCall()}<a class="btn btn-ghost btn-lg" href="pricing.html">See pricing</a></div>
     <nav class="vp-others" aria-label="Other industries">${others}</nav>
   </div>
 </section>`,
@@ -1410,7 +1417,7 @@ page({
       <div class="card"><h3>Books the work</h3><p>Checks real availability, books, reschedules and reminds.</p></div>
       <div class="card"><h3>Sounds like you</h3><p>Replies read like your business, not a bot.</p></div>
     </div>
-    <div class="ctas" style="justify-content:center;margin-top:36px"><a class="btn btn-primary btn-lg" href="${SIGNUP}">Try it Free</a><a class="btn btn-ghost btn-lg" href="use-cases.html">See it for your industry</a></div>
+    <div class="ctas" style="justify-content:center;margin-top:36px"><a class="btn btn-primary btn-lg" href="${SIGNUP}">Try it Free</a>${setupCall()}<a class="btn btn-ghost btn-lg" href="use-cases.html">See it for your industry</a></div>
   </div>
 </section>`,
 });
