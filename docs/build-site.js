@@ -28,9 +28,9 @@ const SIGNUP = APP + "/?signup";
    same web chat, on LeadQ's own calendar, so the button opens the chat and sends the chip below
    (site.js, initSetupCall). Without the chat it falls back to an email. The UAE page still books
    demos through its distributor and is untouched. */
-const SETUP_CHIP = "Book a free setup video call";
-const SETUP_MAIL = "mailto:info@leadq.co?subject=Free%20setup%20video%20call";
-const setupCall = (size = "lg") => `<a class="btn btn-call btn-${size}" href="${SETUP_MAIL}" data-setup-call>${I.calcheck}Book a free setup video call</a>`;
+const SETUP_CHIP = "Book a demo call";
+const SETUP_MAIL = "mailto:info@leadq.co?subject=Demo%20call";
+const setupCall = (size = "lg") => `<a class="btn btn-call btn-${size}" href="${SETUP_MAIL}" data-setup-call>${I.calcheck}Book a demo call</a>`;
 const widgetTag = (biz, chips) => `<script defer src="https://chat.leadqmail.co/w.js" data-leadq="${biz}" data-autoopen="4" data-theme="dark" data-chips="${chips}"></script>`;
 const WIDGET = widgetTag("8273801b-5b0c-48e0-8708-8fd1b3164c0e", "Start my free trial|" + SETUP_CHIP + "|What does it cost?|How does it work?");
 
@@ -204,7 +204,7 @@ function nav(current, { voice = false } = {}) {
       ${cta}
       <button class="nav-menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-sheet">${I.menu}</button>
     </div>
-    <div class="nav-sheet" id="nav-sheet" hidden>${links}<a href="about.html">About</a><a href="${SETUP_MAIL}" data-setup-call>Book a free setup video call</a><a href="${APP}">Log in</a></div>
+    <div class="nav-sheet" id="nav-sheet" hidden>${links}<a href="about.html">About</a><a href="${SETUP_MAIL}" data-setup-call>Book a demo call</a><a href="${APP}">Log in</a></div>
   </div>
 </header>`;
 }
