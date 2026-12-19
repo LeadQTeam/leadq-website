@@ -318,6 +318,33 @@ function initChat() {
   openers.forEach((b) => b.addEventListener("click", (e) => {
     if (open()) e.preventDefault(); // otherwise follow the fallback href
   }));
+
+  /* "Book a free setup call": open the chat and ask Baxter for the call, which books it on LeadQ's
+     calendar. The ask goes in as the widget's own chip (data-chips names it), so it reads exactly
+     as if the visitor had tapped it. A visitor who has already chatted has no chips left, so then
+     the same words go through the chat's own form. Without the chat at all, the link's mailto
+     still works. */
+  const SETUP_ASK = "Book a free setup call";
+  const askForCall = (tries = 0) => {
+    const root = chat && chat.host.shadowRoot;
+    if (!root) return;
+    const chip = [...root.querySelectorAll("button")].find((b) => b.textContent.trim() === SETUP_ASK);
+    if (chip) { chip.click(); return; }
+    if (tries < 8) { setTimeout(() => askForCall(tries + 1), 250); return; } // chips appear just after the greeting
+    const form = root.querySelector("form");
+    const box = form && form.querySelector("textarea, input[type=text], input:not([type])");
+    if (!box) return;
+    box.value = SETUP_ASK;
+    box.dispatchEvent(new Event("input", { bubbles: true }));
+    if (form.requestSubmit) form.requestSubmit(); else box.focus();
+  };
+  $$("[data-setup-call]").forEach((b) => b.addEventListener("click", (e) => {
+    if (!open()) return; // no chat on this page yet: follow the mailto
+    e.preventDefault();
+    const menu = $(".nav-menu");
+    if (b.closest(".nav-sheet") && menu && menu.getAttribute("aria-expanded") === "true") menu.click();
+    askForCall();
+  }));
   if (dock) $(".dock-btn", dock).addEventListener("click", open);
 
   let tries = 0;
