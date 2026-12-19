@@ -330,7 +330,7 @@ function initChat() {
     if (!root) return;
     const chip = [...root.querySelectorAll("button")].find((b) => b.textContent.trim() === SETUP_ASK);
     if (chip) { chip.click(); return; }
-    if (tries < 16) { setTimeout(() => askForCall(tries + 1), 250); return; } // chips appear after the greeting
+    if (tries < 8) { setTimeout(() => askForCall(tries + 1), 250); return; } // chips appear just after the greeting
     const form = root.querySelector("form");
     const box = form && form.querySelector("textarea, input[type=text], input:not([type])");
     if (!box) return;
