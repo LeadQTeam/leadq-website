@@ -192,6 +192,10 @@ main{display:block}
 .btn-sm{padding:8px 15px;font-size:13.5px}
 .btn-lg{padding:13px 24px;font-size:15px}
 .btn-block{width:100%}
+/* the Try it Free + Book a demo call row at the foot of each home page section */
+.sec-ctas{position:relative;margin-top:calc(var(--sec-gap) / -4);margin-bottom:calc(var(--sec-gap) / 4)}
+.sec-ctas .ctas,.sec-ctas-in{justify-content:center;margin-top:0}
+.sec-ctas-in{margin-top:28px}
 /* the free setup call: an equal choice beside "Try it Free", not a ghost link under it */
 .btn-call{background:#fff;color:#0a0f18;box-shadow:0 10px 26px -12px rgba(255,255,255,.45), inset 0 -1px 0 rgba(10,15,24,.12)}
 .btn-call svg{width:17px;height:17px;flex:none;margin-left:-3px}
