@@ -319,12 +319,12 @@ function initChat() {
     if (open()) e.preventDefault(); // otherwise follow the fallback href
   }));
 
-  /* "Book a free setup video call": open the chat and ask Baxter for the call, which books it on LeadQ's
+  /* "Book a demo call": open the chat and ask Baxter for the call, which books it on LeadQ's
      calendar. The ask goes in as the widget's own chip (data-chips names it), so it reads exactly
      as if the visitor had tapped it. A visitor who has already chatted has no chips left, so then
      the same words go through the chat's own form. Without the chat at all, the link's mailto
      still works. */
-  const SETUP_ASK = "Book a free setup video call";
+  const SETUP_ASK = "Book a demo call";
   const askForCall = (tries = 0) => {
     const root = chat && chat.host.shadowRoot;
     if (!root) return;
