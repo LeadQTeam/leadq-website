@@ -31,6 +31,9 @@ const SIGNUP = APP + "/?signup";
 const SETUP_CHIP = "Book a demo call";
 const SETUP_MAIL = "mailto:info@leadq.co?subject=Demo%20call";
 const setupCall = (size = "lg") => `<a class="btn btn-call btn-${size}" href="${SETUP_MAIL}" data-setup-call>${I.calcheck}Book a demo call</a>`;
+/* The same two ways in, repeated at the foot of each home page section (Amr, Dec 19, 2026), so a
+   visitor never has to scroll back to the top to act. attrs hides a row along with its section. */
+const sectionCtas = (attrs = "") => `<div class="wrap sec-ctas"${attrs}><div class="ctas"><a class="btn btn-primary btn-lg" href="${SIGNUP}">Try it Free</a>${setupCall()}</div></div>`;
 const widgetTag = (biz, chips) => `<script defer src="https://chat.leadqmail.co/w.js" data-leadq="${biz}" data-autoopen="4" data-theme="dark" data-chips="${chips}"></script>`;
 const WIDGET = widgetTag("8273801b-5b0c-48e0-8708-8fd1b3164c0e", "Start my free trial|" + SETUP_CHIP + "|What does it cost?|How does it work?");
 
@@ -702,6 +705,7 @@ ${deskFront({
     [mkt("One front desk, 7 channels", "One front desk, 5 channels"), "Same answers and the same tone on every channel, Instagram and Messenger DMs included, set up once. Leads from your Facebook lead forms come straight in too."],
   ],
 })}
+${sectionCtas()}
 
 <!-- the front desk phone -->
 <section class="sec">
@@ -719,6 +723,7 @@ ${deskFront({
     </div>
   </div>
 </section>
+${sectionCtas(" data-needs-voice")}
 
 <!-- 02 help desk -->
 ${deskHelp("The same assistant handles support after the sale. It answers from your own guides and policies, and hands anything tricky to a team member with the whole conversation summarized.", [
@@ -737,9 +742,11 @@ ${deskHelp("The same assistant handles support after the sale. It answers from y
     end: "Handed to your team, with a summary.", hand: true,
     p: "Everyday questions answered. The rest goes to your team.", attr: " data-na-only" }),
 ])}
+${sectionCtas()}
 
 <!-- 03 at your desk: the films (North American cut, so a WhatsApp-market visitor does not see it) -->
 ${deskFilms("na", NA_DEMOS, " data-na-only")}
+${sectionCtas(" data-na-only")}
 
 <!-- 04 no desk -->
 ${deskNoDesk("Under a sink or mid-manicure, your front desk goes wherever you do.", [
@@ -758,6 +765,7 @@ ${deskNoDesk("Under a sink or mid-manicure, your front desk goes wherever you do
            { name: "Tara", ch: ["sms", "email"], text: "Reminder sent for tomorrow 2 PM" },
            { name: "Mei", ch: "webchat", text: "Asked about gift cards. Answered." }] },
 ])}
+${sectionCtas()}
 
 <!-- faq: plans and credits live on the pricing page, not here -->
 <section class="sec">
@@ -765,6 +773,7 @@ ${deskNoDesk("Under a sink or mid-manicure, your front desk goes wherever you do
     <div class="sec-head"><h2 class="h-sec">Questions, answered.</h2></div>
     ${faqHtml(homeFaq)}
     <p class="faq-more">Plans and credits are on the <a href="pricing.html">pricing page</a>.</p>
+    <div class="ctas sec-ctas-in"><a class="btn btn-primary btn-lg" href="${SIGNUP}">Try it Free</a>${setupCall()}</div>
   </div>
 </section>
 
