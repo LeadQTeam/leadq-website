@@ -352,6 +352,9 @@ function initChat() {
     chat = findChatLauncher();
     if (chat) {
       clearInterval(poll);
+      // leadq.co/?book=1 (a closed demo's "Book a free setup call" button, 2026-12-20): open the
+      // chat and ask for the call, as the page's own Book buttons do.
+      if (new URLSearchParams(location.search).has("book") && open()) askForCall();
       if (dock) {
         let dismissed = false;
         try { dismissed = sessionStorage.getItem("leadq-dock") === "1"; } catch (e) {}
