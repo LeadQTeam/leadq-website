@@ -108,10 +108,10 @@ ok("the UAE sells three plans", /plans: \["starter","growth","pro"\]/.test(uae))
 ok("Starter AED 179, Growth AED 549, Pro AED 949", uae.includes("tiers: { starter: 179, growth: 549, pro: 949 }"))
 ok("no yearly prices in the UAE", !/yearly:/.test(uae))
 ok("the extra business is AED 729", /workspace: 729 \}/.test(uae))
-ok("the UAE pools are North America's", uae.includes("credits: { starter: 2000, growth: 4000, pro: 8000 }"))
+ok("the UAE pools are North America's", uae.includes("credits: { starter: 1000, growth: 3000, pro: 6000 }"))
 ok("seats 1 / 3 / 10", uae.includes("seats:   { starter: 1, growth: 3, pro: 10 }"))
 ok("Starter 2 channels, Growth and Pro all", uae.includes('channels:{ starter: "2", growth: "All", pro: "All" }'))
-ok("the credits note is sized on the new pool, with no calls or texts in it", /Growth's 4,000 credits is around 500 AI conversations a month\./.test(uae) && !/calls|texts/.test(uae.slice(uae.indexOf("creditsNote"), uae.indexOf("tiers:"))))
+ok("the credits note is sized on the new pool, with no calls or texts in it", /Growth's 3,000 credits is around 375 AI conversations a month\./.test(uae) && !/calls|texts/.test(uae.slice(uae.indexOf("creditsNote"), uae.indexOf("tiers:"))))
 
 // Both markets have to stay whole: US must keep everything the UAE drops.
 const us = js.slice(js.indexOf("US:  {"), js.indexOf("CA:  {"))
@@ -132,14 +132,14 @@ for (const [mk, src, tiers, yearly, ws] of [
   ok(`${mk}: yearly on Growth and Pro only, at the new Pro price`, src.includes(yearly))
   ok(`${mk}: two months free is ten months of the monthly price`, (() => { const mo = src.match(/tiers: \{ starter: \d+,\s+growth: (\d+), pro: (\d+) \}/), yr = src.match(/yearly: \{ growth: (\d+), pro: (\d+) \}/); return mo && yr && +yr[1] === 10 * mo[1] && +yr[2] === 10 * mo[2] })())
   ok(`${mk}: the extra business or location at its new price`, src.includes(ws))
-  ok(`${mk}: the pools are 2,000 / 4,000 / 8,000`, src.includes("credits: { starter: 2000, growth: 4000, pro: 8000 }"))
+  ok(`${mk}: the pools are 1,000 / 3,000 / 6,000`, src.includes("credits: { starter: 1000, growth: 3000, pro: 6000 }"))
   ok(`${mk}: seats 1 / 3 / 10`, src.includes("seats:   { starter: 1, growth: 3, pro: 10 }"))
   ok(`${mk}: Starter 2 channels, Growth and Pro all`, src.includes('channels:{ starter: "2", growth: "All", pro: "All" }'))
-  // 4,000 / 8 credits a conversation (and a standard voice minute) is 500.
-  ok(`${mk}: the credits note is sized on the new pool and rates`, /Growth's 4,000 credits is around 500 AI conversations or 500 minutes of calls/.test(src))
+  // 3,000 / 8 credits a conversation (and a standard voice minute) is 375.
+  ok(`${mk}: the credits note is sized on the new pool and rates`, /Growth's 3,000 credits is around 375 AI conversations or 375 minutes of calls/.test(src))
 }
 ok("the rates are the app's lq_credit_rate()", js.includes('const CREDIT_RATES = { conv: 8, smsOut: 2, smsIn: 0, wa: "included", voiceMin: 8, voiceMinPremium: 10, email: 0 };'))
-ok("the packs keep their prices at a tenth of the credits", js.includes("const PACK_CREDITS = { small: 1000, standard: 2500, large: 6000, bulk: 15000 };"))
+ok("the packs are the 2026-12-21 ones", js.includes("const PACK_CREDITS = { small: 500, standard: 1000, large: 2500, bulk: 5000 };"))
 
 /* The app is the authority for every figure above. Where it is checked out beside this repo
    (LEADQ_APP, or ../leadq-app), hold this file to it: the pools, the seats, the channel counts,
@@ -151,8 +151,8 @@ const limitsTs = appFile("api/_lib/limits.ts"), pricesTs = appFile("api/_lib/pri
 if (limitsTs && pricesTs && ratesSql) {
   const pools = (name) => { const m = limitsTs.match(new RegExp(`const ${name}[^=]*= \\{ starter: (\\d+), growth: (\\d+), pro: (\\d+) \\}`)); return m ? m.slice(1).map(Number) : null }
   const naPools = pools("NA_POOLS"), aePools = pools("AE_POOLS")
-  ok("app: NA_POOLS is what the site promises", JSON.stringify(naPools) === "[2000,4000,8000]", JSON.stringify(naPools))
-  ok("app: AE_POOLS is what the site promises", JSON.stringify(aePools) === "[2000,4000,8000]", JSON.stringify(aePools))
+  ok("app: NA_POOLS is what the site promises", JSON.stringify(naPools) === "[1000,3000,6000]", JSON.stringify(naPools))
+  ok("app: AE_POOLS is what the site promises", JSON.stringify(aePools) === "[1000,3000,6000]", JSON.stringify(aePools))
   const na = limitsTs.slice(limitsTs.indexOf("const NA:"), limitsTs.indexOf("}", limitsTs.indexOf("pro:", limitsTs.indexOf("const NA:"))) + 1)
   ok("app: NA seats 1 / 3 / 10 and channels 2 / all / all",
     /starter: \{ seats: 1, channels: 2 \}/.test(na) && /growth: \{ seats: 3, channels: UNLIMITED \}/.test(na) && /pro: \{ seats: 10, channels: UNLIMITED \}/.test(na), na.replace(/\s+/g, " "))
@@ -171,7 +171,7 @@ ok("Starter: 1 seat and 2 messaging channels everywhere, a number for texting in
 ok("Growth: every channel and the standard-voice receptionist",
   pricing.includes("<li data-na-only>All 7 channels, phone line included</li><li data-wa-only hidden>Every channel: WhatsApp, web chat, email, Instagram and Messenger</li><li class=\"voice\" data-needs-voice>AI voice receptionist, standard voices</li>"))
 ok("the pricing page's defaults are the new US figures",
-  pricing.includes('<span data-price="pro">$259</span>') && pricing.includes('data-cell="growth.credits">4,000<') && pricing.includes('data-cell="pro.credits">8,000<') && pricing.includes('<td data-addon="workspace">$199 USD/mo</td>'))
+  pricing.includes('<span data-price="pro">$259</span>') && pricing.includes('data-cell="growth.credits">3,000<') && pricing.includes('data-cell="pro.credits">6,000<') && pricing.includes('<td data-addon="workspace">$199 USD/mo</td>'))
 for (const line of ["Premium, more natural voices", "Live call transfer to a person", "AI summary of every customer",
                     "Manage your assistant from Claude", "Free US texting registration ($99 value)", "Priority support"])
   ok(`Pro: ${line}`, pricing.includes(`>${line}</li>`))
@@ -180,7 +180,7 @@ ok("the voice strip says Growth and Pro, at the new rate", pricing.includes("AI 
 ok("the compare table has premium voices and live call transfer", pricing.includes('<th scope="row">Premium voices</th>') && pricing.includes('<th scope="row">Live call transfer</th>'))
 ok("the receptionist row is ticked on Growth", /<th scope="row">AI voice receptionist<\/th><td><span class="no">No<\/span><\/td><td data-plan="growth" class="hot"><span class="yes voice"/.test(pricing))
 ok("the voice rate is split into standard and premium", pricing.includes("<small>Standard voice</small></td><td>8</td>") && pricing.includes("<small>Premium voice, on Pro</small></td><td>10</td>"))
-ok("the packs are a tenth of the credits", ["Small<small>1,000", "Standard<small>2,500", "Large<small>6,000", "Bulk<small>15,000"].every((p) => pricing.includes(p)))
+ok("the packs are the 2026-12-21 ones", ["Small<small>500", "Standard<small>1,000", "Large<small>2,500", "Bulk<small>5,000"].every((p) => pricing.includes(p)))
 ok("A2P is free with Pro", pricing.includes("US texting registration (A2P)<small>One-time, US only. Free with Pro</small>"))
 
 // ── no page still sells voice as Pro-only, or quotes an old figure ───────────
