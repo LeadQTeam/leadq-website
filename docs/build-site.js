@@ -1860,11 +1860,21 @@ fs.writeFileSync(path.join(R, "intake.html"), `<!doctype html>
 `);
 console.log("wrote intake.html");
 
-const today = "2026-09-15";
+/* lastmod is each page's real last change, so Google can tell which pages to read again (it was
+   fixed at 2026-09-15 for every page until Dec 21, 2026). A page this build changed gets today's
+   date; an unchanged one gets the date of its last commit. */
+const today = new Date().toISOString().slice(0, 10);
+const lastmod = (file) => {
+  try {
+    const changed = execSync(`git status --porcelain -- "${file}"`, { cwd: R, encoding: "utf8" }).trim();
+    if (changed) return today;
+    return execSync(`git log -1 --format=%cs -- "${file}"`, { cwd: R, encoding: "utf8" }).trim() || today;
+  } catch (e) { return today; }
+};
 const urls = [["", "1.0"], ["use-cases.html", "0.9"], ["pricing.html", "0.9"], ["enterprise.html", "0.6"], ["voice.html", "0.8"], ["about.html", "0.5"], ["for-dental.html", "0.8"], ["for-salons.html", "0.8"], ["for-home-services.html", "0.8"], ["for-real-estate.html", "0.8"]];
 fs.writeFileSync(path.join(R, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(([u, p]) => `  <url><loc>https://www.leadq.co/${u}</loc><lastmod>${today}</lastmod><priority>${p}</priority></url>`).join("\n")}
+${urls.map(([u, p]) => `  <url><loc>https://www.leadq.co/${u}</loc><lastmod>${lastmod(u || "index.html")}</lastmod><priority>${p}</priority></url>`).join("\n")}
 </urlset>
 `);
 console.log("wrote sitemap.xml");
