@@ -312,7 +312,7 @@ const plans = `<div class="plans">
         <h3 data-plan-name="starter">Starter</h3><p class="for">Solo, or just trying it out</p>
         <div class="amt"><span data-price="starter">$49</span><small> <span data-code>USD</span> /mo</small></div>
         <p class="billed" data-billed="starter" hidden></p>
-        <ul><li><span data-cell="starter.credits">1,000</span> credits a month</li><li>1 seat</li><li>2 messaging channels</li><li data-na-only>1 phone number for texting</li><li>Booking, calendar and reminders</li><li>Calendar sync with Google and Outlook</li><li>Follow-ups, custom fields, profiles</li><li>Assistant, FAQ and lead capture</li></ul>
+        <ul><li><span data-cell="starter.credits">1,000</span> credits a month</li><li>1 seat</li><li>2 messaging channels</li><li data-na-only>1 phone number for texting</li><li>Booking, calendar and reminders</li><li>Calendar sync with Google and Outlook</li><li>HubSpot and webhooks</li><li>Follow-ups, custom fields, profiles</li><li>Assistant, FAQ and lead capture</li></ul>
         <a class="btn btn-ghost btn-block" href="${SIGNUP}&plan=starter">Choose Starter</a>
       </div>
       <div class="plan hot" data-plan="growth">
@@ -320,7 +320,7 @@ const plans = `<div class="plans">
         <h3 data-plan-name="growth">Growth</h3><p class="for">${mkt("A growing business, with a voice receptionist", "A growing business, on every channel")}</p>
         <div class="amt"><span data-price="growth">$149</span><small> <span data-code>USD</span> /mo</small></div>
         <p class="billed" data-billed="growth" hidden></p>
-        <ul><li><span data-cell="growth.credits">3,000</span> credits a month</li><li><span data-cell="growth.seats">3</span> seats</li><li data-na-only>1 phone number</li><li data-na-only>All 7 channels, phone line included</li><li data-wa-only hidden>Every channel: WhatsApp, web chat, email, Instagram and Messenger</li><li class="voice" data-needs-voice>AI voice receptionist, standard voices</li><li>Booking, calendar and reminders</li><li>Follow-ups, custom fields, profiles</li><li>Calendar sync with Google and Outlook</li></ul>
+        <ul><li><span data-cell="growth.credits">3,000</span> credits a month</li><li><span data-cell="growth.seats">3</span> seats</li><li data-na-only>1 phone number</li><li data-na-only>All 7 channels, phone line included</li><li data-wa-only hidden>Every channel: WhatsApp, web chat, email, Instagram and Messenger</li><li class="voice" data-needs-voice>AI voice receptionist, standard voices</li><li>Booking, calendar and reminders</li><li>Follow-ups, custom fields, profiles</li><li>Calendar sync with Google and Outlook</li><li>HubSpot and webhooks</li></ul>
         <a class="btn btn-primary btn-block" href="${SIGNUP}&plan=growth">Start with Growth</a>
       </div>
       <div class="plan" data-plan="pro">
@@ -399,6 +399,8 @@ const homeFaq = [
   ["Is there a contract?", "No. Pay monthly, or yearly on Growth and Pro for two months free. Cancel whenever you want from inside the app, and your plan runs to the end of the period you paid for. If you cancel, we release any phone numbers on the account."],
   ["Do I need to register for texting?", "In the US, business texting needs A2P registration. We guide you through it inside the app. Canada doesn't need it, and the UAE runs on WhatsApp instead."],
   ["Can I keep my WhatsApp number?", "Yes. Connect a new number or bring the one your customers already message."],
+  ["Does it connect to my CRM?", "Yes. HubSpot connects directly, and any CRM that accepts webhooks can get your new contacts, appointments and hand-offs as they happen."],
+  ["Will it work with my calendar?", "Google Calendar and Outlook connect directly, and LeadQ works with most calendars. Use another one? Tell us which in the chat, and our team will confirm whether it connects."],
   ["Can I take over a conversation?", "Any time. Pause the assistant for one contact or a whole channel, reply yourself, then hand it back."],
 ];
 
@@ -767,6 +769,20 @@ ${deskNoDesk("Under a sink or mid-manicure, your front desk goes wherever you do
 ])}
 ${sectionCtas()}
 
+<!-- 05 works with: what LeadQ connects to. Every line here is something the app does today
+     (leadq-app Settings > Integrations and Calendar); a new claim needs the connection first. -->
+<section class="sec" id="works-with">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="h-sec">Works with the tools you already use.</h2></div>
+    <div class="oncall">
+      <div class="tile"><span class="ic">${I.user}</span><h3>HubSpot</h3><p>New contacts, details, appointments and conversation summaries go to HubSpot on their own. Your HubSpot contacts come in, so your assistant knows who's already a customer.</p></div>
+      <div class="tile"><span class="ic">${I.transfer}</span><h3>Any CRM with webhooks</h3><p>LeadQ tells your other tools the moment someone new gets in touch, books, moves or cancels, or needs your team.</p></div>
+      <div class="tile"><span class="ic">${I.calcheck}</span><h3>Your calendar</h3><p>Google Calendar and Outlook connect directly. LeadQ works with most calendars, so tell us which one you use and our team will confirm yours.</p></div>
+    </div>
+  </div>
+</section>
+${sectionCtas()}
+
 <!-- faq: plans and credits live on the pricing page, not here -->
 <section class="sec">
   <div class="wrap">
@@ -839,6 +855,7 @@ page({
           <tr><th scope="row">Manage your assistant from Claude</th><td>${no}</td><td data-plan="growth" class="hot">${no}</td><td>${yes}</td></tr>
           <tr><th scope="row">Priority support</th><td>${no}</td><td data-plan="growth" class="hot">${no}</td><td>${yes}</td></tr>
           <tr><th scope="row">Calendar sync with Google and Outlook</th><td>${yes}</td><td data-plan="growth" class="hot">${yes}</td><td>${yes}</td></tr>
+          <tr><th scope="row">HubSpot and webhooks</th><td>${yes}</td><td data-plan="growth" class="hot">${yes}</td><td>${yes}</td></tr>
           <tr data-needs-voice><th scope="row">AI voice receptionist</th><td>${no}</td><td data-plan="growth" class="hot"><span class="yes voice" aria-label="Included">&#10003;</span></td><td><span class="yes voice" aria-label="Included">&#10003;</span></td></tr>
           <tr data-needs-voice><th scope="row">Premium voices</th><td>${no}</td><td data-plan="growth" class="hot">${no}</td><td><span class="yes voice" aria-label="Included">&#10003;</span></td></tr>
           <tr data-needs-voice><th scope="row">Live call transfer</th><td>${no}</td><td data-plan="growth" class="hot">${no}</td><td><span class="yes voice" aria-label="Included">&#10003;</span></td></tr>
