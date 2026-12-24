@@ -23,8 +23,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=46fcb21d">
-<script src="site.js?v=59a4aad1" defer></script>
+<link rel="stylesheet" href="styles.css?v=ffcd22c6">
+<script src="site.js?v=0ff16fb7" defer></script>
 <script src="app-mockup.js?v=d9fe23f5" defer></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"LeadQ","url":"https://www.leadq.co","logo":"https://www.leadq.co/icon-512.png"}
@@ -36,7 +36,7 @@
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"LeadQ","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"An AI front desk for your whole business. It answers WhatsApp, SMS, web chat, email and your phone line, and books the appointment automatically.","offers":{"@type":"Offer","price":"49","priceCurrency":"USD"}}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What's a credit?","acceptedAnswer":{"@type":"Answer","text":"Credits are how LeadQ measures usage. Everything the assistant does on every channel draws from one monthly pool, so there's no per-channel math to do. Run low and you top up in one tap. WhatsApp's own conversation fees are billed by Meta, on your WhatsApp Business account."}},{"@type":"Question","name":"What happens if I run out of credits?","acceptedAnswer":{"@type":"Answer","text":"Your assistant stops replying until your pool resets or you top up. Topping up takes one tap in the app, and it picks straight back up."}},{"@type":"Question","name":"Is there a contract?","acceptedAnswer":{"@type":"Answer","text":"No. Pay monthly, or yearly on Growth and Pro for two months free. Cancel whenever you want from inside the app, and your plan runs to the end of the period you paid for. If you cancel, we release any phone numbers on the account."}},{"@type":"Question","name":"Do I need to register for texting?","acceptedAnswer":{"@type":"Answer","text":"In the US, business texting needs A2P registration. We guide you through it inside the app. Canada doesn't need it, and the UAE runs on WhatsApp instead."}},{"@type":"Question","name":"Can I keep my WhatsApp number?","acceptedAnswer":{"@type":"Answer","text":"Yes. Connect a new number or bring the one your customers already message."}},{"@type":"Question","name":"Can I take over a conversation?","acceptedAnswer":{"@type":"Answer","text":"Any time. Pause the assistant for one contact or a whole channel, reply yourself, then hand it back."}}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What's a credit?","acceptedAnswer":{"@type":"Answer","text":"Credits are how LeadQ measures usage. Everything the assistant does on every channel draws from one monthly pool, so there's no per-channel math to do. Run low and you top up in one tap. WhatsApp's own conversation fees are billed by Meta, on your WhatsApp Business account."}},{"@type":"Question","name":"What happens if I run out of credits?","acceptedAnswer":{"@type":"Answer","text":"Your assistant stops replying until your pool resets or you top up. Topping up takes one tap in the app, and it picks straight back up."}},{"@type":"Question","name":"Is there a contract?","acceptedAnswer":{"@type":"Answer","text":"No. Pay monthly, or yearly on Growth and Pro for two months free. Cancel whenever you want from inside the app, and your plan runs to the end of the period you paid for. If you cancel, we release any phone numbers on the account."}},{"@type":"Question","name":"Do I need to register for texting?","acceptedAnswer":{"@type":"Answer","text":"In the US, business texting needs A2P registration. We guide you through it inside the app. Canada doesn't need it, and the UAE runs on WhatsApp instead."}},{"@type":"Question","name":"Can I keep my WhatsApp number?","acceptedAnswer":{"@type":"Answer","text":"Yes. Connect a new number or bring the one your customers already message."}},{"@type":"Question","name":"Does it connect to my CRM?","acceptedAnswer":{"@type":"Answer","text":"Yes, if it accepts webhooks. LeadQ sends it your new contacts, appointments and hand-offs as they happen. Not sure about yours? Tell us which one in the chat, and our team will check."}},{"@type":"Question","name":"Will it work with my calendar?","acceptedAnswer":{"@type":"Answer","text":"Google Calendar and Outlook connect directly, and LeadQ works with most calendars. Use another one? Tell us which in the chat, and our team will confirm whether it connects."}},{"@type":"Question","name":"Can I take over a conversation?","acceptedAnswer":{"@type":"Answer","text":"Any time. Pause the assistant for one contact or a whole channel, reply yourself, then hand it back."}}]}
 </script>
 </head>
 <body style="--c:#4d86ff;--c2:#38d3ff">
@@ -340,6 +340,19 @@
 </section>
 <div class="wrap sec-ctas"><div class="ctas"><a class="btn btn-primary btn-lg" href="https://app.leadq.co/?signup">Try it Free</a><a class="btn btn-call btn-lg" href="mailto:info@leadq.co?subject=Demo%20call" data-setup-call><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg>Book a demo call</a></div></div>
 
+<!-- 05 works with: what LeadQ connects to. Every line here is something the app does today
+     (leadq-app Settings > Integrations and Calendar); a new claim needs the connection first. -->
+<section class="sec" id="works-with">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="h-sec">Works with the tools you already use.</h2></div>
+    <div class="oncall two">
+      <div class="tile"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3"/></svg></span><h3>Any CRM that accepts webhooks</h3><p>LeadQ tells your other tools the moment someone new gets in touch, books, moves or cancels, or needs your team.</p></div>
+      <div class="tile"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg></span><h3>Your calendar</h3><p>Google Calendar and Outlook connect directly. LeadQ works with most calendars, so tell us which one you use and our team will confirm yours.</p></div>
+    </div>
+  </div>
+</section>
+<div class="wrap sec-ctas"><div class="ctas"><a class="btn btn-primary btn-lg" href="https://app.leadq.co/?signup">Try it Free</a><a class="btn btn-call btn-lg" href="mailto:info@leadq.co?subject=Demo%20call" data-setup-call><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg>Book a demo call</a></div></div>
+
 <!-- faq: plans and credits live on the pricing page, not here -->
 <section class="sec">
   <div class="wrap">
@@ -350,6 +363,8 @@
       <details><summary>Is there a contract?</summary><p>No. Pay monthly, or yearly on Growth and Pro for two months free. Cancel whenever you want from inside the app, and your plan runs to the end of the period you paid for. If you cancel, we release any phone numbers on the account.</p></details>
       <details><summary>Do I need to register for texting?</summary><p>In the US, business texting needs A2P registration. We guide you through it inside the app. Canada doesn't need it, and the UAE runs on WhatsApp instead.</p></details>
       <details><summary>Can I keep my WhatsApp number?</summary><p>Yes. Connect a new number or bring the one your customers already message.</p></details>
+      <details><summary>Does it connect to my CRM?</summary><p>Yes, if it accepts webhooks. LeadQ sends it your new contacts, appointments and hand-offs as they happen. Not sure about yours? Tell us which one in the chat, and our team will check.</p></details>
+      <details><summary>Will it work with my calendar?</summary><p>Google Calendar and Outlook connect directly, and LeadQ works with most calendars. Use another one? Tell us which in the chat, and our team will confirm whether it connects.</p></details>
       <details><summary>Can I take over a conversation?</summary><p>Any time. Pause the assistant for one contact or a whole channel, reply yourself, then hand it back.</p></details>
     </div>
     <p class="faq-more">Plans and credits are on the <a href="pricing.html">pricing page</a>.</p>
