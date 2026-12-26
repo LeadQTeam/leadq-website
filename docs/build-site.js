@@ -328,7 +328,7 @@ const plans = `<div class="plans">
         <div class="amt"><span data-price="pro">$259</span><small> <span data-code>USD</span> /mo</small></div>
         <p class="billed" data-billed="pro" hidden></p>
         <p class="plus" data-plus>Everything in Growth, plus:</p>
-        <ul><li><span data-cell="pro.credits">6,000</span> credits a month</li><li><span data-cell="pro.seats">10</span> seats</li><li data-na-only>2 phone numbers</li><li class="voice" data-needs-voice>Premium, more natural voices</li><li class="voice" data-needs-voice>Live call transfer to a person</li><li>AI summary of every customer</li><li>Insights and reporting</li><li>Manage your assistant from Claude</li><li data-needs-a2p>Free US texting registration ($99 value)</li><li>Priority support</li></ul>
+        <ul><li><span data-cell="pro.credits">6,000</span> credits a month</li><li><span data-cell="pro.seats">10</span> seats</li><li data-na-only>2 phone numbers (1 during the trial)</li><li class="voice" data-needs-voice>Premium, more natural voices</li><li class="voice" data-needs-voice>Live call transfer to a person</li><li>AI summary of every customer</li><li>Insights and reporting</li><li>Manage your assistant from Claude</li><li data-needs-a2p>Free US texting registration ($99 value)</li><li>Priority support</li></ul>
         <a class="btn btn-ghost btn-block" href="${SIGNUP}&plan=pro">Choose Pro</a>
       </div>
     </div>
