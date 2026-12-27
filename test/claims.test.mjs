@@ -84,8 +84,9 @@ ok("the page carries the desktop app", /id="heroDk"/.test(home))
 ok("and loads the driver that animates it", /<script src="app-mockup\.js(\?v=[a-f0-9]+)?" defer><\/script>/.test(home))
 ok("the app sits in a browser window", /class="appwin"/.test(home))
 ok("with a real address bar", /<span>app\.leadq\.co<\/span>/.test(home))
-// No Desk shows the app on a phone as the app's own four tabs, not a made-up phone app.
-ok("the phone screens use the app's real tabs", ["Assistant", "Inbox", "Schedule", "Settings"].every((t) => home.includes(`</svg>${t}</span>`)))
+// No Desk shows the app on a phone as the app's own five tabs, not a made-up phone app.
+ok("the phone screens use the app's real tabs", ["Home", "Inbox", "Contacts", "Schedule", "Settings"].every((t) => home.includes(`</svg>${t}</span>`)) && !home.includes("</svg>Assistant</span>"))
+ok("...and the computer screen has the app's own menu", ["Home", "Inbox", "Contacts", "Schedule", "Assistant", "Insights", "Settings"].every((t) => home.includes(`</svg>${t}<`)))
 
 // ── nothing still references the artwork the tour replaced ───────────────────
 const css = read("styles.css")
