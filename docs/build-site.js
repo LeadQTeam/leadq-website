@@ -1535,14 +1535,16 @@ legal("privacy-policy.html", "Privacy Policy", "Last updated: September 2026", "
 });
 /* Plans, billing and cancellation, added 2026-12-28 when the free trial was removed (Rob: monthly or
    yearly, cancel anytime, no refunds on yearly). Only what the system does is stated: checkout charges at
-   once (api/stripe/checkout.ts has no trial). What happens to access after cancelling is NOT stated until
-   the Stripe customer-portal cancellation setting has been checked. */
+   once (api/stripe/checkout.ts has no trial). Access after cancelling was checked the same day: the
+   Stripe customer portal cancels "at the end of the billing period" (Rob read the setting) and the app's
+   own Cancel plan uses cancel_at_period_end (api/_lib/plan-change.ts cancelAtPeriodEnd), and the webhook
+   switches the assistant off only when customer.subscription.deleted fires at that date. */
 legal("terms-of-service.html", "Terms of Service", "Last updated: 2026", "LeadQ's terms of service governing the use of SMS and other services provided by LeadQ INC.", {
   updated: "Last updated: December 2026",
   add: [{
     before: "Disclaimer of Liability",
     h: "Plans, Billing and Cancellation",
-    body: "<p>LeadQ is sold as a monthly or yearly subscription. There is no free trial: when you choose a plan, your payment method is charged right away and your plan starts at once. Plans renew automatically each month or each year until you cancel.</p>\n        <p>You can cancel at any time from Plan and billing in the LeadQ app. Yearly plans are paid up front and are not refundable.</p>",
+    body: "<p>LeadQ is sold as a monthly or yearly subscription. There is no free trial: when you choose a plan, your payment method is charged right away and your plan starts at once. Plans renew automatically each month or each year until you cancel.</p>\n        <p>You can cancel at any time from Plan and billing in the LeadQ app. Your plan stays active until the end of the period you have paid for, then stops. Yearly plans are paid up front and are not refundable.</p>",
   }],
 });
 
