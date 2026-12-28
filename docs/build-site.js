@@ -23,7 +23,7 @@ const SIGNUP = APP + "/?signup";
 /* data-chips is ours to say. The widget used to fall back to LeadQ's own demo chips for EVERY
    client, so a plumber's visitors were offered "Book a demo" (channel audit, 2026-10-05). It now
    shows none unless told, so LeadQ's pages name theirs here. */
-/* Two equal ways in (Dec 19, 2026, until LeadQ has its first 10 users): the free trial, or a free
+/* Two equal ways in (Dec 19, 2026, until LeadQ has its first 10 users; no free trial since Dec 28): signing up, or a free
    15-minute setup call where the team sets it up for them. The call is booked by Baxter in this
    same web chat, on LeadQ's own calendar, so the button opens the chat and sends the chip below
    (site.js, initSetupCall). Without the chat it falls back to an email. The UAE page still books
@@ -33,9 +33,9 @@ const SETUP_MAIL = "mailto:info@leadq.co?subject=Demo%20call";
 const setupCall = (size = "lg") => `<a class="btn btn-call btn-${size}" href="${SETUP_MAIL}" data-setup-call>${I.calcheck}Book a demo call</a>`;
 /* The same two ways in, repeated at the foot of each home page section (Amr, Dec 19, 2026), so a
    visitor never has to scroll back to the top to act. attrs hides a row along with its section. */
-const sectionCtas = (attrs = "") => `<div class="wrap sec-ctas"${attrs}><div class="ctas"><a class="btn btn-primary btn-lg" href="${SIGNUP}">Try it Free</a>${setupCall()}</div></div>`;
+const sectionCtas = (attrs = "") => `<div class="wrap sec-ctas"${attrs}><div class="ctas"><a class="btn btn-primary btn-lg" href="${SIGNUP}">Get started</a>${setupCall()}</div></div>`;
 const widgetTag = (biz, chips) => `<script defer src="https://chat.leadqmail.co/w.js" data-leadq="${biz}" data-autoopen="4" data-theme="dark" data-chips="${chips}"></script>`;
-const WIDGET = widgetTag("8273801b-5b0c-48e0-8708-8fd1b3164c0e", "Start my free trial|" + SETUP_CHIP + "|What does it cost?|How does it work?");
+const WIDGET = widgetTag("8273801b-5b0c-48e0-8708-8fd1b3164c0e", "How do I get started?|" + SETUP_CHIP + "|What does it cost?|How does it work?");
 
 /* The LeadQ UAE workspace, whose web chat IS the demo booking on ae.html. A placeholder here is
    not a cosmetic defect, it is a page whose only call to action does nothing, so the build
@@ -197,7 +197,7 @@ function nav(current, { voice = false } = {}) {
     `<a href="${href}"${key === current ? ' aria-current="page"' : ""}${needs === "voice" ? " data-needs-voice" : needs === "na" ? " data-na-only" : ""}>${text}</a>`).join("");
   const cta = voice
     ? `<a class="btn btn-voice btn-sm" href="${SIGNUP}&plan=pro">Get Pro</a>`
-    : `<a class="btn btn-primary btn-sm" href="${SIGNUP}">Try it Free</a>`;
+    : `<a class="btn btn-primary btn-sm" href="${SIGNUP}">Get started</a>`;
   return `<header class="nav">
   <div class="nav-pill">
     <a class="brand" href="index.html" aria-label="LeadQ home">${wordmark()}</a>
@@ -328,7 +328,7 @@ const plans = `<div class="plans">
         <div class="amt"><span data-price="pro">$259</span><small> <span data-code>USD</span> /mo</small></div>
         <p class="billed" data-billed="pro" hidden></p>
         <p class="plus" data-plus>Everything in Growth, plus:</p>
-        <ul><li><span data-cell="pro.credits">6,000</span> credits a month</li><li><span data-cell="pro.seats">10</span> seats</li><li data-na-only>2 phone numbers (1 during the trial)</li><li class="voice" data-needs-voice>Premium, more natural voices</li><li class="voice" data-needs-voice>Live call transfer to a person</li><li>AI summary of every customer</li><li>Insights and reporting</li><li>Manage your assistant from Claude</li><li data-needs-a2p>Free US texting registration ($99 value)</li><li>Priority support</li></ul>
+        <ul><li><span data-cell="pro.credits">6,000</span> credits a month</li><li><span data-cell="pro.seats">10</span> seats</li><li data-na-only>2 phone numbers</li><li class="voice" data-needs-voice>Premium, more natural voices</li><li class="voice" data-needs-voice>Live call transfer to a person</li><li>AI summary of every customer</li><li>Insights and reporting</li><li>Manage your assistant from Claude</li><li data-needs-a2p>Free US texting registration ($99 value)</li><li>Priority support</li></ul>
         <a class="btn btn-ghost btn-block" href="${SIGNUP}&plan=pro">Choose Pro</a>
       </div>
     </div>
@@ -658,10 +658,10 @@ page({
       <h1 class="h-hero">Stop <span class="ko">chasing.</span><br>Start <span class="hi">closing.</span></h1>
       <p class="lead">Every missed message is a job someone else books. LeadQ is the AI&nbsp;front&nbsp;desk that answers every channel in seconds${mkt(", your phone line too,", "")} and books the appointment.</p>
       <div class="ctas">
-        <a class="btn btn-primary btn-lg" href="${SIGNUP}">Try it Free</a>${setupCall()}
+        <a class="btn btn-primary btn-lg" href="${SIGNUP}">Get started</a>${setupCall()}
         <a class="btn btn-ghost btn-lg btn-play" href="#how" data-video>${I.play}What is LeadQ?</a>
       </div>
-      <p class="fine">Set it up in minutes. No AI knowledge needed. 7-day&nbsp;free&nbsp;trial.<br>Rather not do it alone? Book a free 15-minute video call and we'll set it up for you.</p>
+      <p class="fine">Set it up in minutes. No AI knowledge needed. Monthly or yearly, cancel&nbsp;anytime.<br>Rather not do it alone? Book a free 15-minute video call and we'll set it up for you.</p>
     </div>
     <div class="pstage" role="img" aria-label="LeadQ inbox showing Baxter booking an appointment">
   <div class="glow" aria-hidden="true"></div>
@@ -789,7 +789,7 @@ ${sectionCtas()}
     <div class="sec-head"><h2 class="h-sec">Questions, answered.</h2></div>
     ${faqHtml(homeFaq)}
     <p class="faq-more">Plans and credits are on the <a href="pricing.html">pricing page</a>.</p>
-    <div class="ctas sec-ctas-in"><a class="btn btn-primary btn-lg" href="${SIGNUP}">Try it Free</a>${setupCall()}</div>
+    <div class="ctas sec-ctas-in"><a class="btn btn-primary btn-lg" href="${SIGNUP}">Get started</a>${setupCall()}</div>
   </div>
 </section>
 
@@ -798,8 +798,8 @@ ${sectionCtas()}
   <div class="wrap">
     <h2>Your next lead isn't going to wait.</h2>
     <p class="lead">Set up your front desk in minutes, from any browser.</p>
-    <div class="ctas"><a class="btn btn-primary btn-lg" href="${SIGNUP}">Try it Free</a>${setupCall()}</div>
-    <p class="fine">7-day free trial. No contracts, cancel anytime.</p>
+    <div class="ctas"><a class="btn btn-primary btn-lg" href="${SIGNUP}">Get started</a>${setupCall()}</div>
+    <p class="fine">Monthly or yearly. No contracts, cancel anytime.</p>
   </div>
 </section>
 
@@ -902,7 +902,7 @@ page({
         </table>
       </div>
     </div>
-    <p class="fine-print"><span data-monthly-only>Month to month. </span>No contracts, cancel anytime. Your monthly credits cover every channel and reset each cycle. Credits you buy never expire. If your subscription ends, we release any phone numbers on it.</p>
+    <p class="fine-print"><span data-monthly-only>Month to month. </span>No contracts, cancel anytime. Yearly plans are paid up front and are not refundable. Your monthly credits cover every channel and reset each cycle. Credits you buy never expire. If your subscription ends, we release any phone numbers on it.</p>
   </div>
 </section>
 
@@ -910,7 +910,7 @@ page({
   <div class="wrap">
     <h2>One recovered lead covers the month.</h2>
     <p class="lead">Create your account, set up your assistant, and pick a plan inside the app.</p>
-    <div class="ctas"><a class="btn btn-primary btn-lg" href="${SIGNUP}">Try it Free</a>${setupCall()}</div>
+    <div class="ctas"><a class="btn btn-primary btn-lg" href="${SIGNUP}">Get started</a>${setupCall()}</div>
   </div>
 </section>`,
 });
@@ -1148,7 +1148,7 @@ page({
         <button type="button" data-industry="home" aria-pressed="false">Home services</button>
         <button type="button" data-industry="realestate" aria-pressed="false">Real estate</button>
       </div>
-      <div class="ctas"><a class="btn btn-primary btn-lg" href="${SIGNUP}">Try it Free</a>${setupCall()}<a class="btn btn-ghost btn-lg" href="pricing.html">See pricing</a></div>
+      <div class="ctas"><a class="btn btn-primary btn-lg" href="${SIGNUP}">Get started</a>${setupCall()}<a class="btn btn-ghost btn-lg" href="pricing.html">See pricing</a></div>
     </div>
     ${phone({
       label: "The Schedule tab in the LeadQ app, filled with this industry's bookings",
@@ -1205,7 +1205,7 @@ ${NA_MORE.map(([n, k, t]) => demoCard("na", naFilm(n), k, t)).join("\n")}
   <div class="wrap">
     <h2>See it with your own bookings.</h2>
     <p class="lead">Set it up in your browser in minutes. It learns your business, then gets to work.</p>
-    <div class="ctas"><a class="btn btn-primary btn-lg" href="${SIGNUP}">Try it Free</a>${setupCall()}<a class="btn btn-ghost btn-lg" href="pricing.html">See pricing</a></div>
+    <div class="ctas"><a class="btn btn-primary btn-lg" href="${SIGNUP}">Get started</a>${setupCall()}<a class="btn btn-ghost btn-lg" href="pricing.html">See pricing</a></div>
   </div>
 </section>
 
@@ -1344,7 +1344,7 @@ VERTICALS.forEach((v) => {
     <div>
       <h1 class="h-hero">${mkt(v.h1, v.h1Wa)}</h1>
       <p class="lead">${mkt(v.body, v.bodyWa)}</p>
-      <div class="ctas"><a class="btn btn-primary btn-lg" href="${SIGNUP}">Try it Free</a>${setupCall()}<a class="btn btn-ghost btn-lg" href="pricing.html">See pricing</a></div>
+      <div class="ctas"><a class="btn btn-primary btn-lg" href="${SIGNUP}">Get started</a>${setupCall()}<a class="btn btn-ghost btn-lg" href="pricing.html">See pricing</a></div>
     </div>
     ${phone({ label: `The LeadQ app Schedule, filled with ${v.crumb.toLowerCase()} bookings`, tab: "schedule", header: scheduleHeader, body: scheduleBody(v.rows) })}
   </div>
@@ -1388,7 +1388,7 @@ VERTICALS.forEach((v) => {
   <div class="wrap">
     <h2>${v.close}</h2>
     <p class="lead">${v.closeBody}</p>
-    <div class="ctas"><a class="btn btn-primary btn-lg" href="${SIGNUP}">Try it Free</a>${setupCall()}<a class="btn btn-ghost btn-lg" href="pricing.html">See pricing</a></div>
+    <div class="ctas"><a class="btn btn-primary btn-lg" href="${SIGNUP}">Get started</a>${setupCall()}<a class="btn btn-ghost btn-lg" href="pricing.html">See pricing</a></div>
     <nav class="vp-others" aria-label="Other industries">${others}</nav>
   </div>
 </section>`,
@@ -1443,7 +1443,7 @@ page({
       <div class="card"><h3>Books the work</h3><p>Checks real availability, books, reschedules and reminds.</p></div>
       <div class="card"><h3>Sounds like you</h3><p>Replies read like your business, not a bot.</p></div>
     </div>
-    <div class="ctas" style="justify-content:center;margin-top:36px"><a class="btn btn-primary btn-lg" href="${SIGNUP}">Try it Free</a>${setupCall()}<a class="btn btn-ghost btn-lg" href="use-cases.html">See it for your industry</a></div>
+    <div class="ctas" style="justify-content:center;margin-top:36px"><a class="btn btn-primary btn-lg" href="${SIGNUP}">Get started</a>${setupCall()}<a class="btn btn-ghost btn-lg" href="use-cases.html">See it for your industry</a></div>
   </div>
 </section>`,
 });
@@ -1533,14 +1533,25 @@ legal("privacy-policy.html", "Privacy Policy", "Last updated: September 2026", "
     },
   ],
 });
-legal("terms-of-service.html", "Terms of Service", "Last updated: 2026", "LeadQ's terms of service governing the use of SMS and other services provided by LeadQ INC.");
+/* Plans, billing and cancellation, added 2026-12-28 when the free trial was removed (Rob: monthly or
+   yearly, cancel anytime, no refunds on yearly). Only what the system does is stated: checkout charges at
+   once (api/stripe/checkout.ts has no trial). What happens to access after cancelling is NOT stated until
+   the Stripe customer-portal cancellation setting has been checked. */
+legal("terms-of-service.html", "Terms of Service", "Last updated: 2026", "LeadQ's terms of service governing the use of SMS and other services provided by LeadQ INC.", {
+  updated: "Last updated: December 2026",
+  add: [{
+    before: "Disclaimer of Liability",
+    h: "Plans, Billing and Cancellation",
+    body: "<p>LeadQ is sold as a monthly or yearly subscription. There is no free trial: when you choose a plan, your payment method is charged right away and your plan starts at once. Plans renew automatically each month or each year until you cancel.</p>\n        <p>You can cancel at any time from Plan and billing in the LeadQ app. Yearly plans are paid up front and are not refundable.</p>",
+  }],
+});
 
 /* ======================================================= UAE DISTRIBUTOR (ae.html)
    The UAE landing page, marketed by our distributor there. It is deliberately NOT the home
    page with the prices taken out:
 
    - No prices anywhere. The distributor sets its own retail, so a tier card here would
-     contradict whatever they quote. "Book a demo" replaces every "Try it Free".
+     contradict whatever they quote. "Book a demo" replaces every "Get started".
    - No links to pricing.html or to signup. A landing page that leaks into the self-serve funnel
      sells LeadQ's price to the distributor's lead, so every link on this page is an anchor
      inside it or a legal page.
