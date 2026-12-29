@@ -1085,10 +1085,19 @@ main{display:block}
 .dk-list{border-right:1px solid var(--dk-line);display:flex;flex-direction:column;min-height:0}
 .dk-search{margin:1.3em 1.3em .9em;display:flex;align-items:center;gap:.8em;padding:.8em 1em;border-radius:.9em;background:rgba(255,255,255,.04);border:1px solid var(--dk-line);font-size:1.25em;color:var(--ink-3)}
 .dk-search .ic{width:1.2em;height:1.2em}
-.dk-filters{display:flex;flex-wrap:wrap;gap:.5em;padding:0 1.3em 1.1em;border-bottom:1px solid var(--dk-line)}
-.dk-filters span{font-size:1.1em;padding:.4em .8em;border-radius:.7em;border:1px solid var(--dk-line);color:var(--ink-2)}
-.dk-filters span i{font-style:normal;color:var(--ink-3);margin-left:.3em}
-.dk-filters span.on{background:rgba(77,134,255,.14);border-color:rgba(123,166,255,.35);color:#cfe0ff}
+.dk-search .flt{margin:-.45em -.55em -.45em auto;width:2em;height:2em;display:grid;place-items:center;border-radius:.6em;border:1px solid var(--dk-line);color:var(--ink-2);flex:none}
+.dk-search{white-space:nowrap}
+.dk-av.ch{border-radius:.9em}
+.dk-av.ch .ic{width:1.5em;height:1.5em}
+.dk-av.sms{color:#4fb0ff;background:rgba(79,176,255,.16)}
+.dk-av.wa{color:#3ddc84;background:rgba(61,220,132,.15)}
+.dk-av.phone{color:#b18cff;background:rgba(177,140,255,.16)}
+.dk-av.web{color:#ff9d5c;background:rgba(255,157,92,.15)}
+.dk-who{font-size:1.1em;color:var(--ink-3);white-space:nowrap}
+.dk-seg{display:inline-flex;padding:.25em;border-radius:.8em;border:1px solid var(--dk-line);background:rgba(255,255,255,.03)}
+.dk-seg > span{display:inline-flex;align-items:center;gap:.4em;font-size:1.15em;font-weight:600;padding:.35em .9em;border-radius:.6em;color:var(--ink-2)}
+.dk-seg > span.on{background:#12805a;color:#fff}
+.dk-seg .ic{width:1.15em;height:1.15em}
 .dk-conv{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:1em;padding:1.15em 1.3em;border-bottom:1px solid var(--dk-line2);align-items:start;position:relative;transition:background .3s}
 .dk-conv.sel{background:rgba(77,134,255,.08)}
 .dk-conv.sel::before{content:"";position:absolute;left:0;top:0;bottom:0;width:.25em;background:var(--accent)}

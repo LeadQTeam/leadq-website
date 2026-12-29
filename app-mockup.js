@@ -78,7 +78,7 @@
       on('t', true);
     }
     var steps=['0','t','1','2','t','3'];
-    function reset(){ ['0','t','1','2','3'].forEach(function(k){ on(k,false); }); rowS.textContent='Can I come in Thursday?'; rowE.textContent='Baxter replying'; rowE.className='blue'; appt.innerHTML='<p style="color:var(--ink-3);font-size:1.25em">Nothing booked yet.</p>'; }
+    function reset(){ ['0','t','1','2','3'].forEach(function(k){ on(k,false); }); rowS.textContent='Can I come in Thursday?'; rowE.textContent='Engaged'; rowE.className='grey'; appt.innerHTML='<p style="color:var(--ink-3);font-size:1.25em">Nothing booked yet.</p>'; }
     function booked(){ rowS.textContent="Baxter: You're booked. Reminder coming..."; rowE.textContent='Booked'; rowE.className='green';
       appt.innerHTML='<div class="dk-appt new"><span class="cal"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg></span><div><b>Thu, 3:00 PM</b><small>Cleaning with Dr. Rivera</small></div></div>'; }
     if(reduce){ ['0','1','2','3'].forEach(function(k){ on(k,true); }); booked(); return; }
