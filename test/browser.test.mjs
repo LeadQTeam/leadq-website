@@ -500,10 +500,10 @@ ok('UAE shows three plans', uaePlans.cards.map((c) => c.name).join() === 'Starte
 ok('Starter is AED 179', /179 AED/.test(uaePlans.cards[0]?.price || ''), uaePlans.cards[0]?.price)
 ok('Growth is AED 549', /549 AED/.test(uaePlans.cards[1]?.price || ''), uaePlans.cards[1]?.price)
 ok('Pro is AED 949', /949 AED/.test(uaePlans.cards[2]?.price || ''), uaePlans.cards[2]?.price)
-ok('Starter grants 2,000 credits, 1 seat and 2 messaging channels',
-  /\b2,000 credits/.test(uaePlans.cards[0]?.feats || '') && /\b1 seat\b/.test(uaePlans.cards[0]?.feats || '') && /2 messaging channels/.test(uaePlans.cards[0]?.feats || ''), uaePlans.cards[0]?.feats)
-ok('Growth grants 4,000 credits and 3 seats', /\b4,000 credits/.test(uaePlans.cards[1]?.feats || '') && /3 seats/.test(uaePlans.cards[1]?.feats || ''), uaePlans.cards[1]?.feats)
-ok('Pro grants 8,000 credits and 10 seats', /\b8,000 credits/.test(uaePlans.cards[2]?.feats || '') && /10 seats/.test(uaePlans.cards[2]?.feats || ''), uaePlans.cards[2]?.feats)
+ok('Starter grants 1,000 credits, 1 user login and 2 messaging channels',
+  /\b1,000 credits/.test(uaePlans.cards[0]?.feats || '') && /\b1 user login\b/.test(uaePlans.cards[0]?.feats || '') && /2 messaging channels/.test(uaePlans.cards[0]?.feats || ''), uaePlans.cards[0]?.feats)
+ok('Growth grants 3,000 credits and 3 user logins', /\b3,000 credits/.test(uaePlans.cards[1]?.feats || '') && /3 user logins/.test(uaePlans.cards[1]?.feats || ''), uaePlans.cards[1]?.feats)
+ok('Pro grants 6,000 credits and 10 user logins', /\b6,000 credits/.test(uaePlans.cards[2]?.feats || '') && /10 user logins/.test(uaePlans.cards[2]?.feats || ''), uaePlans.cards[2]?.feats)
 ok('and Growth names only the channels that exist there',
   /WhatsApp, web chat, email, Instagram and Messenger/.test(uaePlans.cards[1]?.feats || '') && !/phone line/i.test(uaePlans.cards[1]?.feats || ''), uaePlans.cards[1]?.feats)
 ok('no UAE card offers a phone number', !uaePlans.cards.some((c) => /phone number/i.test(c.feats)), uaePlans.cards.map((c) => c.feats).join(' || '))
@@ -529,7 +529,7 @@ const usPlans = await evalJs(`
 ok('the US still shows three plans', usPlans.n === 3, String(usPlans.n))
 /* The pricing switch of 2026-12-17: what a US visitor actually sees on the cards and in the table. */
 ok('US prices are $49, $149 and $259 a month', usPlans.prices.join() === '$49,$149,$259', usPlans.prices.join())
-ok('US pools are 2,000, 4,000 and 8,000 credits', usPlans.credits.join() === '2,000,4,000,8,000', usPlans.credits.join())
+ok('US pools are 1,000, 3,000 and 6,000 credits', usPlans.credits.join() === '1,000,3,000,6,000', usPlans.credits.join())
 ok('Growth carries the receptionist on standard voices', /AI voice receptionist, standard voices/.test(usPlans.growth), usPlans.growth)
 ok('Pro adds premium voices and live call transfer', /Premium, more natural voices/.test(usPlans.pro) && /Live call transfer/.test(usPlans.pro), usPlans.pro)
 ok('the channels row reads 2 / All / All', usPlans.chan.join() === '2,All,All', usPlans.chan.join())

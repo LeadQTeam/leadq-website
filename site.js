@@ -10,7 +10,7 @@
    pack and rate is a tenth of what it was, so a month buys the same work. Later the same day the
    founder set Growth to 4,000 and Pro to 8,000, in every market; trimmed again on 2026-12-21. */
 const CREDITS = { starter: 1000, growth: 3000, pro: 6000 };
-// Mirrors the app's own rates, lq_credit_rate() in leadq-app/supabase/credit-rates.sql, which is
+// Mirrors the app's own rates, lq_credit_rate() in credit-rates.sql, which is
 // the one place a rate is set. A thread is metered once per customer per UTC day (shown with ~,
 // since a long thread can run into a second day), only texts you SEND cost anything, email is
 // free, voice is 8 a minute on a standard voice and 10 on a premium one (Pro), and the WhatsApp

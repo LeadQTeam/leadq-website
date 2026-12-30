@@ -74,6 +74,8 @@ ok("and names the Facebook lead forms that already work", /Leads from your Faceb
 const privacy = read("privacy-policy.html")
 ok("the privacy policy covers Facebook and Instagram data", /<h2>Facebook and Instagram Data<\/h2>/.test(privacy))
 ok("and says how to delete it, at a stable anchor", /id="retention-and-deletion-of-facebook-and-instagram-data"/.test(privacy))
+// Amr, 2026-12-30: the people on a plan are user logins, not seats.
+for (const f of pages) ok(`${f}: plans have user logins, not seats`, !/\bseats?\b/i.test(read(f).replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ").replace(/books the seat/g, "")))
 ok("and keeps everything it carried before", /<h2>Google User Data<\/h2>/.test(privacy) && /<h2>Contact Information<\/h2>/.test(privacy))
 
 // ── the desktop app is actually shown, not just described ────────────────────
@@ -166,8 +168,8 @@ if (limitsTs && pricesTs && ratesSql) {
 // ── the pricing page says what each plan now includes ───────────────────────
 const pricing = read("pricing.html")
 ok("Growth is recommended, not 'most popular' (there are no customers yet)", pricing.includes('<span class="flag">Recommended</span>') && !/most popular/i.test(pricing))
-ok("Starter: 1 seat and 2 messaging channels everywhere, a number for texting in North America, no voice",
-  pricing.includes("<li>1 seat</li><li>2 messaging channels</li><li data-na-only>1 phone number for texting</li>") && !/no voice/i.test(pricing))
+ok("Starter: 1 user login and 2 messaging channels everywhere, a number for texting in North America, no voice",
+  pricing.includes("<li>1 user login</li><li>2 messaging channels</li><li data-na-only>1 phone number for texting</li>") && !/no voice/i.test(pricing))
 ok("Growth: every channel and the standard-voice receptionist",
   pricing.includes("<li data-na-only>All 7 channels, phone line included</li><li data-wa-only hidden>Every channel: WhatsApp, web chat, email, Instagram and Messenger</li><li class=\"voice\" data-needs-voice>AI voice receptionist, standard voices</li>"))
 ok("the pricing page's defaults are the new US figures",
