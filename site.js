@@ -270,6 +270,20 @@ function initMarket() {
   applyMarket(false);
 }
 
+/* ===== get the app =====
+   Which phone this is, so the strip is one button that names it, and the menu's link
+   goes straight to app.leadq.co/get. A computer keeps the code and both rows. An iPad calls itself a
+   Mac, so it is told apart by its touch screen. */
+function initGetApp() {
+  const u = navigator.userAgent || "", ipad = /iPad/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1);
+  const phone = /iPhone|iPod/.test(u) || ipad ? "iphone" : /Android/.test(u) ? "android" : "";
+  if (!phone) return;
+  document.documentElement.classList.add("is-phone");
+  const label = $("[data-get-btn] span");
+  if (label) label.textContent = "Get LeadQ for " + (ipad ? "iPad" : phone === "iphone" ? "iPhone" : "Android");
+  $$("[data-get-link]").forEach((a) => { a.href = "https://app.leadq.co/get"; });
+}
+
 /* ===== nav ===== */
 function initNav() {
   const btn = $(".nav-menu"), sheet = $(".nav-sheet");
@@ -797,6 +811,7 @@ function initEnquiry() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  initGetApp();
   initNav();
   initMarket();
   initCycle();

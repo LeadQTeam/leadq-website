@@ -57,6 +57,16 @@ ok("setup no longer claims to be phone-first", /Set up your front desk in minute
 // The positioning: the home page names the category in its title and hero.
 ok("the home page calls LeadQ an AI front desk", /<title>LeadQ \| Your AI front desk/.test(home) && /LeadQ is the AI&nbsp;front&nbsp;desk that answers every channel/.test(home))
 
+// ── Get the app (Dec 31, 2026): the web app on a Home Screen, taken from app.leadq.co/get ──
+// Steps followed on THIS site would add the website, so every way in points at the app's page.
+for (const f of ["index.html", "ae.html"]) {
+  const h = read(f)
+  ok(`${f}: the Get the app strip, once, with its button and code going to app.leadq.co/get`,
+     (h.match(/id="get-the-app"/g) || []).length === 1 && /ga-btn" href="https:\/\/app\.leadq\.co\/get"/.test(h) && /ga-qr" href="https:\/\/app\.leadq\.co\/get"/.test(h))
+}
+for (const f of pages.filter((f) => /<nav class="nav-links"/.test(read(f))))
+  ok(`${f}: the menu leads to it`, /<nav class="nav-links"[\s\S]*?#get-the-app" data-get-link>Get the app<[\s\S]*?<\/nav>/.test(read(f)))
+
 // ── Instagram and Messenger are live ─────────────────────────────────────────
 // From 2026-10-02 they were "coming soon" (Meta's access verification checks the site shows the
 // service). Meta approved all four messaging permissions on 2026-10-21 (an earlier "live" on

@@ -190,11 +190,12 @@ const NAV_LINKS = [
   // permit AI voice agents on its networks, so this link is removed for that visitor rather
   // than left as a route to a product they cannot legally buy.
   ["voice.html", "Voice AI", "voice", "voice"],
+  ["index.html#get-the-app", "Get the app", "get", "get"],
 ];
 
 function nav(current, { voice = false } = {}) {
   const links = NAV_LINKS.map(([href, text, key, needs]) =>
-    `<a href="${href}"${key === current ? ' aria-current="page"' : ""}${needs === "voice" ? " data-needs-voice" : needs === "na" ? " data-na-only" : ""}>${text}</a>`).join("");
+    `<a href="${href}"${key === current ? ' aria-current="page"' : ""}${needs === "voice" ? " data-needs-voice" : needs === "na" ? " data-na-only" : needs === "get" ? " data-get-link" : ""}>${text}</a>`).join("");
   const cta = voice
     ? `<a class="btn btn-voice btn-sm" href="${SIGNUP}&plan=pro">Get Pro</a>`
     : `<a class="btn btn-primary btn-sm" href="${SIGNUP}">Get started</a>`;
@@ -229,7 +230,7 @@ const footer = `<footer class="footer">
         <p class="footer-tag">Always on. Always You.</p>
       </div>
       <nav class="footer-links" aria-label="Footer">
-        <a href="index.html#how">How it works</a><a href="index.html#demos">Watch it work</a><a href="use-cases.html">Use cases</a><a href="voice.html" data-needs-voice>Voice AI</a><a href="pricing.html">Pricing</a><a href="enterprise.html">Enterprise</a><a href="for-salons.html">Salons</a><a href="about.html">About</a><a href="privacy-policy.html">Privacy</a><a href="terms-of-service.html">Terms</a>
+        <a href="index.html#how">How it works</a><a href="index.html#demos">Watch it work</a><a href="use-cases.html">Use cases</a><a href="voice.html" data-needs-voice>Voice AI</a><a href="pricing.html">Pricing</a><a href="enterprise.html">Enterprise</a><a href="index.html#get-the-app" data-get-link>Get the app</a><a href="for-salons.html">Salons</a><a href="about.html">About</a><a href="privacy-policy.html">Privacy</a><a href="terms-of-service.html">Terms</a>
       </nav>
     </div>
     <div class="footer-legal">&copy; 2026 LeadQ Inc.</div>
@@ -555,6 +556,34 @@ const BIZ_LOGO = {
   crescent: ["#f7cf96", "#c8698a", '<path d="M14.6 3.6a8.6 8.6 0 1 0 5.8 13.9A7 7 0 1 1 14.6 3.6Z" fill="#fff"/><path d="m17.6 7.4.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6Z" fill="#fff"/>'],
 };
 const bizLogo = (k) => `<span class="ap-logo" style="background:linear-gradient(145deg,${BIZ_LOGO[k][0]},${BIZ_LOGO[k][1]})"><svg viewBox="0 0 24 24" aria-hidden="true">${BIZ_LOGO[k][2]}</svg></span>`;
+/* Get the app (Amr, Dec 31, 2026): until LeadQ is in the app stores this site is where people get it.
+   What they get is the web app on their Home Screen, so say "get" and never "download", and no store
+   badges. Everything points at app.leadq.co/get, not at steps here: a browser installs the site it is
+   on, so anyone following steps on this page would add the website. That page knows the phone and its
+   browser. On a computer the code opens it on the phone; on a phone the button does, and site.js names
+   the phone on it and sends the menu's link straight there. */
+const GET = APP + "/get";
+const GET_QR = "M0 0h7M8 0h5M14 0h2M18 0h7M0 1h1M6 1h1M10 1h3M16 1h1M18 1h1M24 1h1M0 2h1M2 2h3M6 2h1M9 2h2M12 2h1M15 2h2M18 2h1M20 2h3M24 2h1M0 3h1M2 3h3M6 3h1M8 3h2M11 3h5M18 3h1M20 3h3M24 3h1M0 4h1M2 4h3M6 4h1M8 4h1M11 4h1M13 4h4M18 4h1M20 4h3M24 4h1M0 5h1M6 5h1M8 5h3M12 5h1M14 5h1M18 5h1M24 5h1M0 6h7M8 6h1M10 6h1M12 6h1M14 6h1M16 6h1M18 6h7M8 7h3M12 7h1M14 7h2M0 8h1M4 8h1M6 8h3M11 8h1M17 8h5M24 8h1M0 9h4M5 9h1M7 9h2M10 9h2M14 9h4M20 9h2M23 9h1M0 10h1M5 10h2M8 10h4M13 10h3M17 10h1M19 10h1M21 10h2M4 11h2M7 11h1M11 11h1M14 11h4M22 11h2M0 12h2M4 12h1M6 12h1M8 12h1M11 12h2M14 12h1M17 12h3M21 12h4M0 13h5M9 13h1M14 13h4M20 13h1M23 13h1M5 14h5M13 14h3M17 14h1M19 14h4M2 15h2M7 15h1M10 15h1M12 15h1M14 15h2M17 15h1M19 15h2M22 15h2M0 16h2M3 16h1M5 16h2M11 16h2M16 16h7M8 17h3M12 17h3M16 17h1M20 17h1M0 18h7M8 18h1M10 18h2M13 18h2M16 18h1M18 18h1M20 18h1M0 19h1M6 19h1M11 19h1M14 19h1M16 19h1M20 19h4M0 20h1M2 20h3M6 20h1M8 20h3M12 20h1M16 20h7M0 21h1M2 21h3M6 21h1M9 21h1M12 21h3M18 21h2M22 21h3M0 22h1M2 22h3M6 22h1M10 22h2M14 22h1M17 22h2M21 22h1M23 22h1M0 23h1M6 23h1M11 23h2M14 23h2M18 23h6M0 24h7M8 24h1M10 24h1M15 24h1M22 24h3";
+const gaIc = {
+  iphone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3.2"/><path d="M10.5 5h3"/></svg>',
+  android: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 5h.01M10 19h4"/></svg>',
+  share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 6.5 12 3l4 3.5"/><path d="M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8a1.5 1.5 0 0 0-1.5-1.5H16"/></svg>',
+  add: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M12 8v8M8 12h8"/></svg>',
+  down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11M7.5 10 12 14.5 16.5 10"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>',
+};
+const getApp = `<div class="getapp" id="get-the-app">
+      <div class="ga-copy">
+        <img class="ga-app" src="icon-192.png" alt="" width="64" height="64" loading="lazy">
+        <h3>Get the app.</h3>
+        <p>LeadQ on your Home Screen, in a few taps.</p>
+        <a class="btn btn-primary btn-lg ga-btn" href="${GET}" data-get-btn>${gaIc.down}<span>Get LeadQ on this phone</span></a>
+      </div>
+      <ul class="ga-phones">
+        <li data-phone="iphone"><span class="ga-ph">${gaIc.iphone}iPhone</span><span class="ga-steps"><span>${gaIc.share}Share</span><i aria-hidden="true">›</i><span>${gaIc.add}Add to Home Screen</span></span></li>
+        <li data-phone="android"><span class="ga-ph">${gaIc.android}Android</span><span class="ga-steps"><span>${gaIc.down}Install LeadQ</span></span></li>
+      </ul>
+      <a class="ga-qr" href="${GET}" aria-label="Get LeadQ on your phone"><svg viewBox="0 0 25 25" aria-hidden="true" shape-rendering="crispEdges"><path d="${GET_QR}" transform="translate(0 .5)" stroke="#000" fill="none"/></svg><span>Scan with your phone</span></a>
+    </div>`;
 const deskNoDesk = (lead, figs) => `<section class="sec" id="on-the-go">
   <div class="wrap">
     <div class="sec-head">
@@ -571,6 +600,7 @@ const deskNoDesk = (lead, figs) => `<section class="sec" id="on-the-go">
         <figcaption><span class="k">${f.kick}</span>${f.cap}</figcaption>
       </figure>`).join("\n      ")}
     </div>
+    ${getApp}
   </div>
 </section>`;
 const demoPlayer = `<dialog class="dmodal" aria-label="LeadQ demo">
@@ -1566,8 +1596,8 @@ legal("terms-of-service.html", "Terms of Service", "Last updated: 2026", "LeadQ'
    Not in sitemap.xml and noindex on purpose: it would otherwise compete with the real home page
    for UAE search traffic while showing no prices, and the arrangement is not exclusive, so
    LeadQ's own direct UAE visitors should still land on the normal site. */
-const AE_NAV = [["ae.html#how", "How it works"], ["ae.html#demos", "Watch it work"], ["ae-use-cases.html", "Use cases", "use-cases"], ["ae.html#faq", "Questions"]];
-const aeLinks = (current) => AE_NAV.map(([h, t, k]) => `<a href="${h}"${k && k === current ? ' aria-current="page"' : ""}>${t}</a>`).join("");
+const AE_NAV = [["ae.html#how", "How it works"], ["ae.html#demos", "Watch it work"], ["ae-use-cases.html", "Use cases", "use-cases"], ["ae.html#faq", "Questions"], ["ae.html#get-the-app", "Get the app", "get"]];
+const aeLinks = (current) => AE_NAV.map(([h, t, k]) => `<a href="${h}"${k && k === current ? ' aria-current="page"' : ""}${k === "get" ? " data-get-link" : ""}>${t}</a>`).join("");
 const AE_NAV_LINKS = aeLinks();
 const aeNavFor = (current) => `<header class="nav">
   <div class="nav-pill">
